@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0B1114">
-  <meta name="build" content="dagestan-20261128-economy-charts">
+  <meta name="build" content="dagestan-20261128-public-crm-catalog">
   <meta name="description" content="FIVEROX · экономика региона, рыночная обстановка, калькулятор продаж и СРМ Дагестана и Махачкалы.">
   <meta name="robots" content="noindex,nofollow">
   <title>FIVEROX · Дагестан и Махачкала</title>
@@ -196,9 +196,22 @@ td strong{color:var(--cloud)}
 .callout p{margin-top:6px}
 .note{border-left:2px solid var(--orange);padding-left:11px;color:var(--titanium)}
 .crm-tab{padding-bottom:40px}
-.crm-heading{padding-block:22px}
-.crm-heading h1{font-size:clamp(1.5rem,3vw,2.2rem)}
-.crm-frame{display:block;width:100%;height:78vh;min-height:470px;border:1px solid var(--edge);border-radius:var(--radius);background:var(--surface)}
+.catalog-layout{display:grid;grid-template-columns:minmax(208px,.7fr) minmax(0,2.3fr);gap:16px;margin:20px 0;align-items:start}
+.catalog-nav{display:grid;gap:12px}
+.catalog-nav .button{justify-self:start}
+.catalog-filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+.catalog-filters label{display:grid;gap:7px;min-width:0;font-size:.9rem}
+.catalog-filters input,.catalog-filters select{min-width:0;width:100%;border:1px solid var(--edge);border-radius:7px;background:var(--base);color:var(--cloud);padding:10px;font:inherit}
+.catalog-filters select:focus-visible{outline:2px solid var(--teal-light);outline-offset:4px}
+.catalog-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.catalog-card{overflow-wrap:anywhere}
+.catalog-card h3,.catalog-card p{margin:7px 0}
+.catalog-card small{color:var(--titanium)}
+.catalog-card summary{cursor:pointer}
+.catalog-card ul{padding-inline-start:20px}
+.catalog-links,.catalog-pager{display:flex;gap:12px;flex-wrap:wrap}
+.catalog-pager{margin-top:12px}
+.catalog-pager button:disabled{opacity:.45;cursor:default}
 .honeycomb{position:relative;isolation:isolate;overflow:hidden}
 .honeycomb::before{content:"";position:absolute;inset:0 0 0 48%;z-index:-1;opacity:.08;mask-image:linear-gradient(90deg,transparent,#000);background-image:linear-gradient(30deg,var(--teal-light) 1px,transparent 1px),linear-gradient(150deg,var(--teal-light) 1px,transparent 1px),linear-gradient(30deg,var(--teal-light) 1px,transparent 1px),linear-gradient(150deg,var(--teal-light) 1px,transparent 1px),linear-gradient(60deg,transparent 71%,var(--teal-light) 72% 74%,transparent 75%),linear-gradient(60deg,transparent 71%,var(--teal-light) 72% 74%,transparent 75%);background-size:35px 60px;background-position:0 0,0 0,17.5px 30px,17.5px 30px,0 0,17.5px 30px}
 .basket-card,.calc-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
@@ -242,9 +255,13 @@ input[type=range]{accent-color:var(--teal);width:100%}
 .embedded main{padding-block:16px}
 @media(max-width:780px){
   .shell{width:calc(100% - 32px)}
+  .catalog-layout,.catalog-list{grid-template-columns:1fr}
   .calc-layout,.basket-card{grid-template-columns:1fr}
   .section-heading,.block-head{align-items:flex-start;flex-direction:column}
   .basket-product{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .catalog-filters{grid-template-columns:1fr}
 }
 @media(max-width:490px){
   .shell{width:calc(100% - 24px)}
@@ -288,16 +305,13 @@ input[type=range]{accent-color:var(--teal);width:100%}
     </nav>
   </header>
   <main class="shell" id="main" tabindex="-1"></main>
-  <section class="shell crm-tab" id="crmTab" aria-labelledby="crmTitle" tabindex="-1" hidden>
-    <div class="crm-heading"><h1 id="crmTitle">ЛИДы и СРМ</h1></div>
-    <p id="crmLoading" role="status" hidden>Открываю кабинет…</p>
-  </section>
+  <section class="shell crm-tab" id="crmTab" aria-label="Список ЛИДов" tabindex="-1" hidden></section>
   <footer class="shell footer">
     <strong>FIVEROX</strong>
     <span id="footerDate"></span>
   </footer>
   <p id="toast" role="status" aria-live="polite"></p>
-  <script id="public-data" type="application/json">{"revision":"dagestan-20261128-economy-charts","dataDate":"2026-11-17","researchDate":"2026-11-18","economyDate":"2026-11-28","views":{"region":{"label":"Весь Дагестан","territory":"Дагестан","stats":{"total":437,"confirmed":189,"candidates":248,"wrapOnly":29,"tintOnly":137,"both":23,"phones":214,"withAmounts":6,"sources":[["2ГИС",315],["Яндекс",102],["2ГИС + Яндекс",19],["Сайт",1]],"cities":[["Махачкала",241],["Каспийск",53],["Дербент",51],["Хасавюрт",16],["Избербаш",15],["Буйнакск",12],["Не указан",9],["Кизилюрт",8],["Дагестанские Огни",5],["Джалган",3],["Карабудахкент",3],["Касумкент",2],["Кизляр",2],["Ленинкент",2],["Манаскент",2],["Новый Кяхулай",2],["Новый Хушет",2],["Эндирей",2],["Атланаул",1],["Геджух",1],["Курми",1],["Митаги-Казмаляр",1],["Сергокала",1],["Тюбе",1],["Юбилейный",1]],"pricePositions":14,"prices":[{"label":"Зоны риска","count":1,"low":50000.0,"high":50000.0,"fromCount":0},{"label":"Оклейка всего кузова","count":1,"low":150000.0,"high":150000.0,"fromCount":0},{"label":"Оклейка фар","count":1,"low":3000.0,"high":3000.0,"fromCount":0},{"label":"Оклейка парогов","count":1,"low":1800.0,"high":1800.0,"fromCount":0},{"label":"Оклейка элементов салона","count":1,"low":5000.0,"high":5000.0,"fromCount":0},{"label":"Тонировка","count":6,"low":800.0,"high":5000.0,"fromCount":3},{"label":"Оклейка разными плёнками","count":1,"low":50000.0,"high":50000.0,"fromCount":0},{"label":"Виниловая оклейка","count":1,"low":70000.0,"high":70000.0,"fromCount":0},{"label":"Полиуретановая оклейка","count":1,"low":45000.0,"high":45000.0,"fromCount":0}]},"market":[{"title":"Население","description":"Среднегодовая численность по базовому сценарию Минэкономразвития Дагестана.","metrics":[{"id":"population","label":"Постоянные жители · прогноз","values":[3262.2,3284.2],"unit":"тыс. человек","period":"Среднее за год · базовый прогноз единого выпуска","sources":["population-plan","population-register"],"note":"Отдельная фактическая оценка Дагестанстата на 01.01.2025 — 3 259 890 жителей."}]},{"title":"Доходы и покупательная способность","description":"Доходы и расходы по Росстату, покупательная способность чистой медианной зарплаты по РИА Рейтинг.","metrics":[{"id":"income","label":"Среднедушевой денежный доход","values":[36437,40439],"unit":"₽ на жителя в месяц","period":"Январь–март","sources":["income-q1-2025","income-q1-2026"]},{"id":"spending","label":"Потребительские расходы","values":[33690,35348],"unit":"₽ на жителя в месяц","period":"Январь–март","sources":["income-q1-2025","income-q1-2026"]},{"label":"Место по среднедушевому доходу","values":[5,5],"unit":"из 7 субъектов СКФО","period":"Январь–март","sources":["income-q1-2025","income-q1-2026"],"change":"rank","note":"Позиция по номинальному доходу в округе. Расчёт по публикациям Росстата."},{"label":"Чистая медианная зарплата","values":[35000,39600],"unit":"₽ в месяц после НДФЛ","period":"Апрель–июнь","sources":["median-2025","median-2026"],"approx":[true,true],"note":"Оценка РИА Рейтинг. Округлённые суммы."},{"label":"Покупательная способность медианной зарплаты","values":[1.6,1.7],"unit":"фиксированных потребительских набора","period":"Апрель–июнь","sources":["median-2025","median-2026"],"approx":[true,true],"note":"Чистая медианная зарплата, делённая на стоимость фиксированного набора. Изменение рассчитано по округлённым значениям."},{"label":"Место в России по покупательной способности зарплаты","values":[82,82],"unit":"из 85 регионов","period":"Апрель–июнь","sources":["median-2025","median-2026"],"change":"rank","note":"Место по отношению медианной зарплаты к стоимости фиксированного набора."}]},{"title":"Малый и средний бизнес","description":"Два снимка ЕРМСП на 10 сентября.","metrics":[{"id":"sme","label":"Субъекты в реестре МСП","values":[61031,68269],"unit":"юрлица и ИП","period":"На 10 сентября","sources":["sme-fns","sme-region-archive"],"note":"Итог 2026 года рассчитан по снимку 2025 года и изменениям состава реестра."}]},{"title":"Рынок легковых автомобилей","description":"Весь парк легковых на учёте на 1 января и регистрационные операции за первые шесть месяцев каждого года.","metrics":[{"id":"passengerStock","label":"Легковые автомобили на учёте","values":[744378,803448],"unit":"автомобилей","period":"На 1 января","sources":["auto-stock-mvd"],"note":"Легковые автомобили физических и юридических лиц в Республике Дагестан. За год число машин на учёте выросло на 59 070."},{"id":"newCars","label":"Регистрации новых легковых","values":[5800,3200],"unit":"автомобилей","period":"Январь–июнь","sources":["auto-new-h1"],"approx":[true,true],"yoy":-45,"note":"Уровень 2025 года рассчитан из округлённого объёма и опубликованного темпа."},{"id":"usedCars","label":"Перерегистрации легковых с пробегом","values":[80800,72700],"unit":"автомобилей","period":"Январь–июнь","sources":["auto-used-h1"],"approx":[true,true],"yoy":-10,"note":"Уровень 2025 года рассчитан из округлённого объёма и опубликованного темпа."}]}]},"makhachkala":{"label":"Махачкала","territory":"Махачкала","stats":{"total":241,"confirmed":98,"candidates":143,"wrapOnly":10,"tintOnly":77,"both":11,"phones":113,"withAmounts":2,"sources":[["2ГИС",195],["Яндекс",27],["2ГИС + Яндекс",18],["Сайт",1]],"cities":[["Махачкала",241]],"pricePositions":4,"prices":[{"label":"Оклейка разными плёнками","count":1,"low":50000.0,"high":50000.0,"fromCount":0},{"label":"Тонировка","count":3,"low":1500,"high":4400,"fromCount":3}]},"market":[{"title":"Население","description":"Охват демографического показателя — весь городской округ Махачкала.","metrics":[{"id":"population","label":"Постоянные жители городского округа","values":[763940,769200],"unit":"человек","period":"На 1 января","sources":["population-register","population-city-2026","population-city-office"],"approx":[false,true],"note":"Значение на 01.01.2026 приведено в докладе заместителя главы по итогам 2025 года с точностью до 0,1 тыс."}]},{"title":"Зарплаты","description":"Начисленная зарплата работников по данным городского экономического управления.","metrics":[{"id":"salary","label":"Среднемесячная начисленная зарплата","values":[60500,67805.3],"unit":"₽ в месяц","period":"Январь–сентябрь · городской округ","sources":["city-stats"],"approx":[true,false],"yoy":12,"note":"База 2025 года рассчитана из опубликованного темпа +12%."}]},{"title":"Бизнес и инвестиции","description":"МСБ сравнивается на начало каждого года, инвестиции — за одинаковые девять месяцев.","metrics":[{"id":"sme","label":"Субъекты в реестре МСП","values":[14850,18344],"unit":"юрлица и ИП","period":"На начало года · городской округ","sources":["sme-fns","sme-city-archive"],"approx":[true,false],"yoy":23.5,"note":"База 2025 года рассчитана из опубликованного темпа +23,5%."},{"id":"investment","label":"Индекс инвестиций в основной капитал","values":[100,112.5],"unit":"% к базе 2025 года","period":"Январь–сентябрь · городской округ","sources":["city-stats"],"note":"База 2025 года принята за 100. Объём за 9 месяцев 2026 года — 19 036,1 млн ₽."}]},{"title":"Рынок легковых автомобилей · Дагестан","description":"Данные по республике для контекста Махачкалы.","metrics":[{"id":"newCars","label":"Регистрации новых легковых","values":[5800,3200],"unit":"автомобилей","period":"Январь–июнь","sources":["auto-new-h1"],"approx":[true,true],"yoy":-45,"note":"Уровень 2025 года рассчитан из округлённого объёма и опубликованного темпа."},{"id":"usedCars","label":"Перерегистрации легковых с пробегом","values":[80800,72700],"unit":"автомобилей","period":"Январь–июнь","sources":["auto-used-h1"],"approx":[true,true],"yoy":-10,"note":"Уровень 2025 года рассчитан из округлённого объёма и опубликованного темпа."}]}]}},"sources":{"population-plan":{"name":"Минэкономразвития Дагестана · базовый прогноз","url":"https://minec.e-dag.ru/files/38/Форма%202П%20-%20Республика%20Дагестан%20-%2024.11.2024%20без%20ВЭД.pdf","note":"Форма 2П, строка 1.1, базовый вариант для обоих лет. Среднегодовые числа являются прогнозом одного выпуска."},"population-register":{"name":"Дагестанстат · 01.01.2025","url":"https://05.rosstat.gov.ru/storage/mediabank/Численность%20населения%20Республики%20Дагестан%20на%2001.01.2025%20г.%20по%20городским%20округам%20и%20муниципальным%20районам.pdf","note":"Численность постоянного населения: 3 259 890 по республике и 763 940 в городском округе Махачкала."},"population-city-2026":{"name":"Доклад администрации Махачкалы","url":"https://midag.ru/razvitie-mahachkaly-glavnye-czifry-i-fakty-2025-2026-godov/","note":"В докладе о результатах программы приведено 769,2 тыс. жителей по итогам 2025 года. Населённые пункты городского округа включены."},"population-city-office":{"name":"Глава Дагестана · 01.01.2026","url":"https://president.e-dag.ru/press/1717/","note":"На встрече с мэром Дагестанстат оценивает численность на 1 января 2026 года примерно в 770 тыс. В расчёт входит официальная оценка, приведённая в докладе администрации."},"income-q1-2025":{"name":"Росстат · I квартал 2025","url":"https://rosstat.gov.ru/storage/mediabank/sev-kavkaz_fo_1k-2025.pdf","note":"Таблица показателей уровня жизни субъектов СКФО. Доходы и расходы номинальные на жителя в месяц."},"income-q1-2026":{"name":"Росстат · I квартал 2026","url":"https://rosstat.gov.ru/storage/mediabank/sev-kavkaz_fo_1k-2026.pdf","note":"Оценка по таблице показателей уровня жизни субъектов СКФО. Ранг ФИВЕРОКС рассчитан сортировкой семи субъектов по доходу."},"sme-fns":{"name":"ФНС · реестр МСП","url":"https://rmsp.nalog.ru/statistics.html","note":"Источник состава реестра. Сравниваются снимки на одинаковый день и месяц."},"sme-region-archive":{"name":"Архив снимков реестра МСП","url":"https://newbeez.ru/report?region=%D0%A0%D0%B5%D1%81%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D0%BA%D0%B0+%D0%94%D0%B0%D0%B3%D0%B5%D1%81%D1%82%D0%B0%D0%BD","note":"10 сентября 2025 года — 61 031. К 10 сентября 2026 года вошли 22 595 и вышли 15 357. Итог вычислен по движению между этими снимками."},"sme-city-archive":{"name":"Мэрия Махачкалы · данные ФНС","url":"https://riadagestan.ru/news/makhachkala/v_makhachkale_za_god_chislo_subektov_predprinimatelstva_vyroslo_na_23_5","note":"18 344 субъекта и рост на 23,5% к началу предыдущего года. База 2025 года округлена с учётом точности темпа."},"city-stats":{"name":"Администрация Махачкалы · 9 месяцев 2026","url":"https://midag.ru/zaira-ibragimova-ekonomika-stoliczy-pokazyvaet-uverennyj-rost/","note":"Руководитель экономического управления привела показатели Дагестанстата за январь–сентябрь и темпы к тому же периоду 2025 года."},"auto-stock-mvd":{"name":"МВД России · форма 1-БДД, ряд по Дагестану","url":"https://statbase.ru/data/ru5-number-of-passenger-cars-by-region-national-stat/","note":"В таблице Statbase выберите единицы измерения «ед.». Конец 2024 года соответствует срезу на 01.01.2025, конец 2025 года — срезу на 01.01.2026."},"auto-new-h1":{"name":"Автостат Инфо · новые авто, публикация РБК","url":"https://kavkaz.rbc.ru/kavkaz/freenews/6a57c3a29a794723a9f349fd","note":"В I полугодии 2026 года в Дагестане зарегистрировали около 3,2 тыс. новых легковых автомобилей. Опубликованное изменение — −45% к I полугодию 2025."},"auto-used-h1":{"name":"Автостат Инфо · авто с пробегом, публикация РБК","url":"https://kavkaz.rbc.ru/kavkaz/freenews/6a67529f9a794785cbf0f339","note":"В I полугодии 2026 года в Дагестане около 72,7 тыс. перерегистраций. Опубликованное изменение — −10% к I полугодию 2025."},"median-2025":{"name":"РИА Рейтинг · II квартал 2025","url":"https://riarating.ru/infografika/20250922/630286286.html","note":"Оценка медианной зарплаты после НДФЛ за апрель–июнь и её отношение к стоимости фиксированного набора. Ранжирование по отношению к набору."},"median-2026":{"name":"РИА Рейтинг · II квартал 2026","url":"https://riarating.ru/infografika/20260921/630302654.html","note":"Тот же выпуск ежегодной серии, период апрель–июнь 2026 года. Зарплата в номинальных рублях после НДФЛ."}}}</script>
+  <script id="public-data" type="application/json">{"revision":"dagestan-20261128-public-crm-catalog","dataDate":"2026-11-17","researchDate":"2026-11-18","economyDate":"2026-11-28","views":{"region":{"label":"Весь Дагестан","territory":"Дагестан","stats":{"total":437,"confirmed":189,"candidates":248,"wrapOnly":29,"tintOnly":137,"both":23,"phones":214,"withAmounts":6,"sources":[["2ГИС",315],["Яндекс",102],["2ГИС + Яндекс",19],["Сайт",1]],"cities":[["Махачкала",241],["Каспийск",53],["Дербент",51],["Хасавюрт",16],["Избербаш",15],["Буйнакск",12],["Не указан",9],["Кизилюрт",8],["Дагестанские Огни",5],["Джалган",3],["Карабудахкент",3],["Касумкент",2],["Кизляр",2],["Ленинкент",2],["Манаскент",2],["Новый Кяхулай",2],["Новый Хушет",2],["Эндирей",2],["Атланаул",1],["Геджух",1],["Курми",1],["Митаги-Казмаляр",1],["Сергокала",1],["Тюбе",1],["Юбилейный",1]],"pricePositions":14,"prices":[{"label":"Зоны риска","count":1,"low":50000.0,"high":50000.0,"fromCount":0},{"label":"Оклейка всего кузова","count":1,"low":150000.0,"high":150000.0,"fromCount":0},{"label":"Оклейка фар","count":1,"low":3000.0,"high":3000.0,"fromCount":0},{"label":"Оклейка парогов","count":1,"low":1800.0,"high":1800.0,"fromCount":0},{"label":"Оклейка элементов салона","count":1,"low":5000.0,"high":5000.0,"fromCount":0},{"label":"Тонировка","count":6,"low":800.0,"high":5000.0,"fromCount":3},{"label":"Оклейка разными плёнками","count":1,"low":50000.0,"high":50000.0,"fromCount":0},{"label":"Виниловая оклейка","count":1,"low":70000.0,"high":70000.0,"fromCount":0},{"label":"Полиуретановая оклейка","count":1,"low":45000.0,"high":45000.0,"fromCount":0}]},"market":[{"title":"Население","description":"Среднегодовая численность по базовому сценарию Минэкономразвития Дагестана.","metrics":[{"id":"population","label":"Постоянные жители · прогноз","values":[3262.2,3284.2],"unit":"тыс. человек","period":"Среднее за год · базовый прогноз единого выпуска","sources":["population-plan","population-register"],"note":"Отдельная фактическая оценка Дагестанстата на 01.01.2025 — 3 259 890 жителей."}]},{"title":"Доходы и покупательная способность","description":"Доходы и расходы по Росстату, покупательная способность чистой медианной зарплаты по РИА Рейтинг.","metrics":[{"id":"income","label":"Среднедушевой денежный доход","values":[36437,40439],"unit":"₽ на жителя в месяц","period":"Январь–март","sources":["income-q1-2025","income-q1-2026"]},{"id":"spending","label":"Потребительские расходы","values":[33690,35348],"unit":"₽ на жителя в месяц","period":"Январь–март","sources":["income-q1-2025","income-q1-2026"]},{"label":"Место по среднедушевому доходу","values":[5,5],"unit":"из 7 субъектов СКФО","period":"Январь–март","sources":["income-q1-2025","income-q1-2026"],"change":"rank","note":"Позиция по номинальному доходу в округе. Расчёт по публикациям Росстата."},{"label":"Чистая медианная зарплата","values":[35000,39600],"unit":"₽ в месяц после НДФЛ","period":"Апрель–июнь","sources":["median-2025","median-2026"],"approx":[true,true],"note":"Оценка РИА Рейтинг. Округлённые суммы."},{"label":"Покупательная способность медианной зарплаты","values":[1.6,1.7],"unit":"фиксированных потребительских набора","period":"Апрель–июнь","sources":["median-2025","median-2026"],"approx":[true,true],"note":"Чистая медианная зарплата, делённая на стоимость фиксированного набора. Изменение рассчитано по округлённым значениям."},{"label":"Место в России по покупательной способности зарплаты","values":[82,82],"unit":"из 85 регионов","period":"Апрель–июнь","sources":["median-2025","median-2026"],"change":"rank","note":"Место по отношению медианной зарплаты к стоимости фиксированного набора."}]},{"title":"Малый и средний бизнес","description":"Два снимка ЕРМСП на 10 сентября.","metrics":[{"id":"sme","label":"Субъекты в реестре МСП","values":[61031,68269],"unit":"юрлица и ИП","period":"На 10 сентября","sources":["sme-fns","sme-region-archive"],"note":"Итог 2026 года рассчитан по снимку 2025 года и изменениям состава реестра."}]},{"title":"Рынок легковых автомобилей","description":"Весь парк легковых на учёте на 1 января и регистрационные операции за первые шесть месяцев каждого года.","metrics":[{"id":"passengerStock","label":"Легковые автомобили на учёте","values":[744378,803448],"unit":"автомобилей","period":"На 1 января","sources":["auto-stock-mvd"],"note":"Легковые автомобили физических и юридических лиц в Республике Дагестан. За год число машин на учёте выросло на 59 070."},{"id":"newCars","label":"Регистрации новых легковых","values":[5800,3200],"unit":"автомобилей","period":"Январь–июнь","sources":["auto-new-h1"],"approx":[true,true],"yoy":-45,"note":"Уровень 2025 года рассчитан из округлённого объёма и опубликованного темпа."},{"id":"usedCars","label":"Перерегистрации легковых с пробегом","values":[80800,72700],"unit":"автомобилей","period":"Январь–июнь","sources":["auto-used-h1"],"approx":[true,true],"yoy":-10,"note":"Уровень 2025 года рассчитан из округлённого объёма и опубликованного темпа."}]}]},"makhachkala":{"label":"Махачкала","territory":"Махачкала","stats":{"total":241,"confirmed":98,"candidates":143,"wrapOnly":10,"tintOnly":77,"both":11,"phones":113,"withAmounts":2,"sources":[["2ГИС",195],["Яндекс",27],["2ГИС + Яндекс",18],["Сайт",1]],"cities":[["Махачкала",241]],"pricePositions":4,"prices":[{"label":"Оклейка разными плёнками","count":1,"low":50000.0,"high":50000.0,"fromCount":0},{"label":"Тонировка","count":3,"low":1500,"high":4400,"fromCount":3}]},"market":[{"title":"Население","description":"Охват демографического показателя — весь городской округ Махачкала.","metrics":[{"id":"population","label":"Постоянные жители городского округа","values":[763940,769200],"unit":"человек","period":"На 1 января","sources":["population-register","population-city-2026","population-city-office"],"approx":[false,true],"note":"Значение на 01.01.2026 приведено в докладе заместителя главы по итогам 2025 года с точностью до 0,1 тыс."}]},{"title":"Зарплаты","description":"Начисленная зарплата работников по данным городского экономического управления.","metrics":[{"id":"salary","label":"Среднемесячная начисленная зарплата","values":[60500,67805.3],"unit":"₽ в месяц","period":"Январь–сентябрь · городской округ","sources":["city-stats"],"approx":[true,false],"yoy":12,"note":"База 2025 года рассчитана из опубликованного темпа +12%."}]},{"title":"Бизнес и инвестиции","description":"МСБ сравнивается на начало каждого года, инвестиции — за одинаковые девять месяцев.","metrics":[{"id":"sme","label":"Субъекты в реестре МСП","values":[14850,18344],"unit":"юрлица и ИП","period":"На начало года · городской округ","sources":["sme-fns","sme-city-archive"],"approx":[true,false],"yoy":23.5,"note":"База 2025 года рассчитана из опубликованного темпа +23,5%."},{"id":"investment","label":"Индекс инвестиций в основной капитал","values":[100,112.5],"unit":"% к базе 2025 года","period":"Январь–сентябрь · городской округ","sources":["city-stats"],"note":"База 2025 года принята за 100. Объём за 9 месяцев 2026 года — 19 036,1 млн ₽."}]},{"title":"Рынок легковых автомобилей · Дагестан","description":"Данные по республике для контекста Махачкалы.","metrics":[{"id":"newCars","label":"Регистрации новых легковых","values":[5800,3200],"unit":"автомобилей","period":"Январь–июнь","sources":["auto-new-h1"],"approx":[true,true],"yoy":-45,"note":"Уровень 2025 года рассчитан из округлённого объёма и опубликованного темпа."},{"id":"usedCars","label":"Перерегистрации легковых с пробегом","values":[80800,72700],"unit":"автомобилей","period":"Январь–июнь","sources":["auto-used-h1"],"approx":[true,true],"yoy":-10,"note":"Уровень 2025 года рассчитан из округлённого объёма и опубликованного темпа."}]}]}},"sources":{"population-plan":{"name":"Минэкономразвития Дагестана · базовый прогноз","url":"https://minec.e-dag.ru/files/38/Форма%202П%20-%20Республика%20Дагестан%20-%2024.11.2024%20без%20ВЭД.pdf","note":"Форма 2П, строка 1.1, базовый вариант для обоих лет. Среднегодовые числа являются прогнозом одного выпуска."},"population-register":{"name":"Дагестанстат · 01.01.2025","url":"https://05.rosstat.gov.ru/storage/mediabank/Численность%20населения%20Республики%20Дагестан%20на%2001.01.2025%20г.%20по%20городским%20округам%20и%20муниципальным%20районам.pdf","note":"Численность постоянного населения: 3 259 890 по республике и 763 940 в городском округе Махачкала."},"population-city-2026":{"name":"Доклад администрации Махачкалы","url":"https://midag.ru/razvitie-mahachkaly-glavnye-czifry-i-fakty-2025-2026-godov/","note":"В докладе о результатах программы приведено 769,2 тыс. жителей по итогам 2025 года. Населённые пункты городского округа включены."},"population-city-office":{"name":"Глава Дагестана · 01.01.2026","url":"https://president.e-dag.ru/press/1717/","note":"На встрече с мэром Дагестанстат оценивает численность на 1 января 2026 года примерно в 770 тыс. В расчёт входит официальная оценка, приведённая в докладе администрации."},"income-q1-2025":{"name":"Росстат · I квартал 2025","url":"https://rosstat.gov.ru/storage/mediabank/sev-kavkaz_fo_1k-2025.pdf","note":"Таблица показателей уровня жизни субъектов СКФО. Доходы и расходы номинальные на жителя в месяц."},"income-q1-2026":{"name":"Росстат · I квартал 2026","url":"https://rosstat.gov.ru/storage/mediabank/sev-kavkaz_fo_1k-2026.pdf","note":"Оценка по таблице показателей уровня жизни субъектов СКФО. Ранг ФИВЕРОКС рассчитан сортировкой семи субъектов по доходу."},"sme-fns":{"name":"ФНС · реестр МСП","url":"https://rmsp.nalog.ru/statistics.html","note":"Источник состава реестра. Сравниваются снимки на одинаковый день и месяц."},"sme-region-archive":{"name":"Архив снимков реестра МСП","url":"https://newbeez.ru/report?region=%D0%A0%D0%B5%D1%81%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D0%BA%D0%B0+%D0%94%D0%B0%D0%B3%D0%B5%D1%81%D1%82%D0%B0%D0%BD","note":"10 сентября 2025 года — 61 031. К 10 сентября 2026 года вошли 22 595 и вышли 15 357. Итог вычислен по движению между этими снимками."},"sme-city-archive":{"name":"Мэрия Махачкалы · данные ФНС","url":"https://riadagestan.ru/news/makhachkala/v_makhachkale_za_god_chislo_subektov_predprinimatelstva_vyroslo_na_23_5","note":"18 344 субъекта и рост на 23,5% к началу предыдущего года. База 2025 года округлена с учётом точности темпа."},"city-stats":{"name":"Администрация Махачкалы · 9 месяцев 2026","url":"https://midag.ru/zaira-ibragimova-ekonomika-stoliczy-pokazyvaet-uverennyj-rost/","note":"Руководитель экономического управления привела показатели Дагестанстата за январь–сентябрь и темпы к тому же периоду 2025 года."},"auto-stock-mvd":{"name":"МВД России · форма 1-БДД, ряд по Дагестану","url":"https://statbase.ru/data/ru5-number-of-passenger-cars-by-region-national-stat/","note":"В таблице Statbase выберите единицы измерения «ед.». Конец 2024 года соответствует срезу на 01.01.2025, конец 2025 года — срезу на 01.01.2026."},"auto-new-h1":{"name":"Автостат Инфо · новые авто, публикация РБК","url":"https://kavkaz.rbc.ru/kavkaz/freenews/6a57c3a29a794723a9f349fd","note":"В I полугодии 2026 года в Дагестане зарегистрировали около 3,2 тыс. новых легковых автомобилей. Опубликованное изменение — −45% к I полугодию 2025."},"auto-used-h1":{"name":"Автостат Инфо · авто с пробегом, публикация РБК","url":"https://kavkaz.rbc.ru/kavkaz/freenews/6a67529f9a794785cbf0f339","note":"В I полугодии 2026 года в Дагестане около 72,7 тыс. перерегистраций. Опубликованное изменение — −10% к I полугодию 2025."},"median-2025":{"name":"РИА Рейтинг · II квартал 2025","url":"https://riarating.ru/infografika/20250922/630286286.html","note":"Оценка медианной зарплаты после НДФЛ за апрель–июнь и её отношение к стоимости фиксированного набора. Ранжирование по отношению к набору."},"median-2026":{"name":"РИА Рейтинг · II квартал 2026","url":"https://riarating.ru/infografika/20260921/630302654.html","note":"Тот же выпуск ежегодной серии, период апрель–июнь 2026 года. Зарплата в номинальных рублях после НДФЛ."}},"researchSheet":"https://docs.google.com/spreadsheets/d/1hxukUY_XovyPct3aJwUVXXriuURPtE_WwMuNVBeNBuU/edit"}</script>
   <script>function calculate(points,margin=20,base=0){
  const n=Number(points),m=Number(margin);
  points=Math.min(1000000,Math.max(0,Math.floor(Number.isFinite(n)?n:0)));
@@ -387,6 +401,163 @@ function updateCalc(){const c=state.calc;renderBasket(c);const perPoint=calculat
  document.getElementById('scenarios').innerHTML=scenarioChoices().map(n=>{const x=calculateRegional(n,c.margin,S.total);return `<tr><td><button data-points="${n}" aria-label="Рассчитать ${n} точек">${num(n)}</button>${n===S.total?' <small class="muted">вся база</small>':''}</td><td class="numeric">${money(x.turnover)}</td><td class="numeric">${money(x.contribution)}</td><td class="numeric">${num(x.rolls)}</td></tr>`}).join('');try{localStorage.setItem(scenarioKey(),JSON.stringify({points:c.points,margin:c.margin,basket,target}))}catch{}}
 // Mounted inside the app closure. All quantitative values come from reviewed rows.
 
+const catalogPageSize = 24;
+const catalogFilters = {};
+const profileGroups = {
+  wrap: ['Оклейка', 'Обе услуги'],
+  tint: ['Тонировка', 'Обе услуги'],
+  both: ['Обе услуги'],
+  candidate: ['Требует проверки'],
+};
+const sourceNames = {'Яндекс': 'Яндекс Карты', '2ГИС': '2ГИС', 'Сайт': 'Сайт'};
+const compareText = new Intl.Collator('ru', {numeric: true}).compare;
+const catalogPlural = new Intl.PluralRules('ru');
+const normalizeSearch = text => text.trim().toLocaleLowerCase('ru').replace(/ё/g, 'е');
+let catalogRequest;
+
+function catalogRank(card) {
+  if (card.profile === 'Обе услуги') return 0;
+  return card.profile === 'Требует проверки' ? 2 : 1;
+}
+
+function loadCatalog() {
+  if (!catalogRequest) {
+    catalogRequest = fetch(`public-leads.json?v=${encodeURIComponent(DATA.revision)}`)
+      .then(response => {
+        if (!response.ok) throw new Error('Catalog unavailable');
+        return response.json();
+      })
+      .then(cards => {
+        if (!Array.isArray(cards)) throw new Error('Invalid catalog');
+        return cards.sort((a, b) => catalogRank(a) - catalogRank(b) ||
+          compareText(a.city, b.city) || compareText(a.name, b.name) || compareText(a.id, b.id));
+      })
+      .catch(error => {
+        catalogRequest = null;
+        throw error;
+      });
+  }
+  return catalogRequest;
+}
+
+function catalogLink(url, label) {
+  if (!/^https:\/\/\S+$/i.test(url || '')) return '';
+  return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
+}
+
+function catalogCard(card) {
+  const prices = card.prices.map(price => {
+    const scope = price.scope ? ` · ${esc(price.scope)}` : '';
+    const from = price.type === 'От' ? 'от ' : '';
+    return `<li>${esc(price.service)}${scope} · ${from}${money(price.value)}<br>${catalogLink(price.url, 'Источник')}</li>`;
+  });
+  const sources = card.sources.map(source => catalogLink(source.url, sourceNames[source.source] || source.source));
+  return `<article class="card catalog-card" data-public-lead-id="${esc(card.id)}">
+    <small>${esc(card.city || 'Не указан')} · ${esc(card.id)}</small><h3>${esc(card.name)}</h3><strong>${esc(card.profile)}</strong>
+    <p>${esc(card.address || 'Адрес не опубликован')}</p><p>${esc(card.phone || 'Телефон не опубликован')}</p>
+    <p class="catalog-links">${sources.join('')}</p>
+    ${prices.length ? `<details><summary>Опубликованные цены (${prices.length})</summary><ul>${prices.join('')}</ul></details>` : ''}
+  </article>`;
+}
+
+function filterCatalog(cards, filters) {
+  const query = normalizeSearch(filters.query);
+  const digits = query.replace(/\D/g, '');
+  const profiles = profileGroups[filters.profile];
+  return cards.filter(card => {
+    const text = normalizeSearch([card.name, card.city, card.address, card.phone, card.id].join(' '));
+    const priceMatches = filters.price === 'all' || (filters.price === 'with') === Boolean(card.prices.length);
+    const queryMatches = text.includes(query) || (digits.length >= 5 && (card.phone || '').replace(/\D/g, '').includes(digits));
+    return priceMatches && queryMatches && (!profiles || profiles.includes(card.profile));
+  });
+}
+
+function renderCatalog() {
+  const selectedArea = area;
+  const saved = catalogFilters[selectedArea] ??= {query: '', profile: 'all', price: 'all', start: 0};
+  const cabinet = new URL('cabinet.html#leads', location.href);
+  cabinet.searchParams.set('area', selectedArea);
+  crmTab.innerHTML = hero('Список ЛИДов', 'Оклейка и тонировка · публичный срез исследования') + `
+    <div class="catalog-layout">
+      <aside class="card catalog-nav" aria-label="Рабочие разделы">
+        <h2>ЛИДы и СРМ</h2>
+        <a href="${esc(areaUrl(selectedArea, 'crm'))}" data-section="crm" aria-current="page">Список ЛИДов</a>
+        <a class="button primary" href="${esc(cabinet.href)}">Заявки · вход в CRM ↗</a>
+        ${catalogLink(DATA.researchSheet, 'Данные в Google Таблице')}
+      </aside>
+      <div class="catalog-results">
+        <section class="card catalog-filters" aria-label="Фильтры списка ЛИДов">
+          <label>Название, адрес или телефон<input type="search" id="catalogQuery" value="${esc(saved.query)}" autocomplete="off"></label>
+          <label>Услуга<select id="catalogProfile"><option value="all">Все</option><option value="wrap">Оклейка</option><option value="tint">Тонировка</option>
+            <option value="both">Обе услуги</option><option value="candidate">Кандидаты</option></select></label>
+          <label>Цены<select id="catalogPrice"><option value="all">Все</option><option value="with">С ценами</option><option value="without">Без цен</option></select></label>
+        </section>
+        <p class="fine" id="catalogCount" role="status">Загружаю список ЛИДов…</p>
+        <div class="catalog-list" id="catalogList"></div>
+        <p class="catalog-pager">
+          <button class="button secondary" id="catalogPrevious" type="button" disabled>Назад</button>
+          <button class="button secondary" id="catalogNext" type="button" disabled>Дальше</button>
+        </p>
+      </div>
+    </div>`;
+
+  const find = id => document.getElementById(id);
+  const search = find('catalogQuery');
+  const profile = find('catalogProfile');
+  const price = find('catalogPrice');
+  const count = find('catalogCount');
+  const list = find('catalogList');
+  const previous = find('catalogPrevious');
+  const next = find('catalogNext');
+  let territoryCards;
+  profile.value = saved.profile;
+  price.value = saved.price;
+
+  function displayRows() {
+    if (!territoryCards) return;
+    const rows = filterCatalog(territoryCards, saved);
+    const lastPage = Math.max(0, Math.ceil(rows.length / catalogPageSize) - 1) * catalogPageSize;
+    saved.start = Math.min(saved.start, lastPage);
+    const end = Math.min(saved.start + catalogPageSize, rows.length);
+    const first = rows.length ? saved.start + 1 : 0;
+    const total = territoryCards.length;
+    const noun = {one: 'карточка', few: 'карточки'}[catalogPlural.select(total)] || 'карточек';
+    count.textContent = `Показано ${num(first)}–${num(end)} из ${num(rows.length)} · в срезе ${num(total)} ${noun}`;
+    list.innerHTML = rows.slice(saved.start, end).map(catalogCard).join('') ||
+      '<p class="card">По этим фильтрам карточек нет.</p>';
+    previous.disabled = saved.start === 0;
+    next.disabled = end === rows.length;
+  }
+
+  function updateFilters() {
+    Object.assign(saved, {query: search.value, profile: profile.value, price: price.value, start: 0});
+    displayRows();
+  }
+
+  async function showCatalog() {
+    count.textContent = 'Загружаю список ЛИДов…';
+    list.replaceChildren();
+    try {
+      const cards = await loadCatalog();
+      if (!list.isConnected) return;
+      territoryCards = selectedArea === 'makhachkala' ? cards.filter(card => card.isMakhachkala) : cards;
+      displayRows();
+    } catch {
+      if (!list.isConnected) return;
+      count.textContent = 'Не удалось загрузить список ЛИДов.';
+      list.innerHTML = '<button class="button secondary" type="button">Повторить загрузку</button>';
+      list.firstElementChild.onclick = showCatalog;
+    }
+  }
+
+  search.addEventListener('input', updateFilters);
+  profile.addEventListener('change', updateFilters);
+  price.addEventListener('change', updateFilters);
+  previous.onclick = () => { saved.start -= catalogPageSize; displayRows(); };
+  next.onclick = () => { saved.start += catalogPageSize; displayRows(); };
+  void showCatalog();
+}
+
 const DATA = JSON.parse(document.getElementById('public-data').textContent);
 const main = document.getElementById('main');
 const crmTab = document.getElementById('crmTab');
@@ -414,7 +585,6 @@ let area = getArea();
 let query = new URLSearchParams(location.search);
 let S = modelBase();
 const state = {calc: null};
-let frame;
 let toastTimer;
 loadModel();
 
@@ -693,31 +863,7 @@ function areaUrl(nextArea, section) {
   return url.href;
 }
 
-let frameReady = false;
 let lastLocation;
-
-function prepareCrmFrame() {
-  if (frame) return;
-  const url = new URL('cabinet.html#public-leads', location.href);
-  url.searchParams.set('area', area);
-  url.searchParams.set('v', DATA.revision);
-  frame = document.createElement('iframe');
-  frame.title = 'Список ЛИДов и рабочие разделы CRM Дагестана';
-  frame.className = 'crm-frame';
-  frame.src = url.href;
-  frame.addEventListener('load', () => {
-    frameReady = true;
-    document.getElementById('crmLoading').hidden = true;
-    sendCrmScope(false);
-  });
-  crmTab.append(frame);
-}
-
-function sendCrmScope(openCatalog) {
-  if (location.protocol !== 'file:') {
-    frame.contentWindow?.postMessage({type:'fiverox:research-area', area, openCatalog}, location.origin);
-  }
-}
 
 function render() {
   const section = getSection();
@@ -732,12 +878,9 @@ function render() {
     if (node.dataset.section === section) node.setAttribute('aria-current', 'page');
   });
   main.hidden = section === 'crm';
-  const wasCrmHidden = crmTab.hidden;
   crmTab.hidden = section !== 'crm';
   if (section === 'crm') {
-    prepareCrmFrame();
-    document.getElementById('crmLoading').hidden = frameReady;
-    if (frameReady) sendCrmScope(wasCrmHidden);
+    renderCatalog();
     return;
   }
   main.innerHTML = {market, leads, model}[section]();
@@ -769,13 +912,6 @@ document.addEventListener('click', event => {
 });
 window.addEventListener('popstate', syncLocation);
 window.addEventListener('hashchange', syncLocation);
-window.addEventListener('message', event => {
-  if (!frame || event.source !== frame.contentWindow || event.origin !== location.origin || getSection() !== 'crm') return;
-  const message = event.data;
-  if (message?.type !== 'fiverox:public-lead-area' || !Object.hasOwn(DATA.views, message.area) || message.area === area) return;
-  history.pushState(null, '', areaUrl(message.area, 'crm'));
-  syncLocation();
-});
 document.querySelector('.skip').addEventListener('click', event => {
   event.preventDefault();
   const content = getSection() === 'crm' ? crmTab : main;
@@ -829,14 +965,6 @@ main.addEventListener('click', async event => {
 });
 lastLocation = location.href;
 render();
-const crmLink = document.querySelector('.sections [data-section="crm"]');
-crmLink.addEventListener('pointerenter', prepareCrmFrame, {once:true});
-crmLink.addEventListener('focus', prepareCrmFrame, {once:true});
-window.addEventListener('load', () => {
-  if (navigator.connection?.saveData || /(^|-)2g$/.test(navigator.connection?.effectiveType || '')) return;
-  if (typeof requestIdleCallback === 'function') requestIdleCallback(prepareCrmFrame, {timeout:1200});
-  else setTimeout(prepareCrmFrame, 350);
-}, {once:true});
 
 })();</script>
   <!-- Copyright 2021 The Onest Project Authors (https://github.com/googlefonts/onest)
