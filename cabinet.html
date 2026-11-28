@@ -23,7 +23,7 @@
 .sidebar{overflow-y:auto;overscroll-behavior:contain}.source-detail a,.public-evidence a,.research-card a{overflow-wrap:anywhere}
 
 @font-face{font-family:Onest;src:url("onest-crm.woff2") format("woff2");font-display:swap}body,button,input,select,textarea{font-family:Onest,Arial,sans-serif}.sidebar{background:#064c40}.btn.primary{background:#087d65}.brand{font-weight:850;letter-spacing:.04em}.brand span{font-size:10px}.scope-note{border-color:#b6daca;background:#edf8f1;color:#1e594c}
-</style><script>window.FIVEROX_PLATFORM_CONFIG=Object.freeze({"pilotEnabled": true, "backendUrl": "https://script.google.com/macros/s/AKfycbxPdtJu7-iORTMFyGb0I5xdvtYgacfaRodXpCGHNPwdvciox4xo2FJSBfQvdnzGae_Lxg/exec", "name": "FIVEROX · Дагестан · CRM", "organization": "FIVEROX"});</script><meta name="application-version" content="dagestan-crm-20261117-r15-email-recovery-20261119-mail-delivery-20261119-r3"><style>.geo-selector{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:22px}.geo-selector .meta{font-size:11px}.contact-block{overflow-wrap:anywhere}.toolbar{flex-wrap:wrap}.board{max-width:100%}</style><link rel="preconnect" href="https://script.google.com" crossorigin>
+</style><script>window.FIVEROX_PLATFORM_CONFIG=Object.freeze({"pilotEnabled": true, "backendUrl": "https://script.google.com/macros/s/AKfycbxPdtJu7-iORTMFyGb0I5xdvtYgacfaRodXpCGHNPwdvciox4xo2FJSBfQvdnzGae_Lxg/exec", "name": "FIVEROX · Дагестан · CRM", "organization": "FIVEROX"});</script><meta name="application-version" content="dagestan-crm-20261128-dealer"><style>.geo-selector{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:22px}.geo-selector .meta{font-size:11px}.contact-block{overflow-wrap:anywhere}.toolbar{flex-wrap:wrap}.board{max-width:100%}</style><link rel="preconnect" href="https://script.google.com" crossorigin>
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <style>.public-catalog { min-width: 0; padding: 24px clamp(14px, 3vw, 32px) 40px; }
 .public-catalog-header h1 { margin: 0 0 16px; font-size: clamp(1.5rem, 3vw, 2rem); }
@@ -210,8 +210,6 @@ input::placeholder, textarea::placeholder { color: var(--muted); }
 .report-dates { font-weight: 600; color: var(--brand-ice-teal); }
 .report-status { min-height: 70px; }
 .report-grid { display: grid; gap: 14px; margin-bottom: 14px; }
-.report-kpis { grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr)); }
-.report-kpis .stat { min-width: 0; overflow-wrap: anywhere; }
 .report-panels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .report-panel { min-width: 0; padding: clamp(14px, 2vw, 24px); }
 .report-panel h2 { margin: 0 0 .7em; font-size: 1.1rem; }
@@ -220,10 +218,6 @@ input::placeholder, textarea::placeholder { color: var(--muted); }
 .report-value { font-size: clamp(1.5rem, 3vw, 2rem); color: var(--brand-ice-teal); }
 .report-completeness { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 .report-completeness > div:last-child { flex: 1 1 130px; }
-.report-donut { position: relative; display: grid; place-items: center; border-radius: 50%;
-  width: 124px; height: 124px; background: conic-gradient(var(--brand-apex-teal) var(--report-filled), var(--brand-graphite) 0); }
-.report-donut::before { content: ""; position: absolute; inset: 14px; border-radius: 50%; background: var(--brand-carbon); }
-.report-donut strong { position: relative; color: var(--brand-cloud-mineral); font-size: 1.15rem; }
 .report-dot { display: inline-block; vertical-align: middle; width: .68em; height: .68em; margin-right: .45em;
   border-radius: 50%; background: var(--brand-graphite); }
 .report-dot.filled { background: var(--brand-apex-teal); }
@@ -236,7 +230,150 @@ input::placeholder, textarea::placeholder { color: var(--muted); }
   border-bottom: 1px solid var(--brand-graphite); }
 .report-ratios dd { margin: 0; white-space: nowrap; font-weight: 700; color: var(--brand-ice-teal); }
 @media (max-width: 730px) { .report-panels { grid-template-columns: minmax(0, 1fr); } }
-</style></head>
+</style><style>
+.instrument-grid,
+.instrument-cluster {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 1vw, 16px);
+  margin: 0 0 18px;
+}
+.instrument-gauge {
+  --gauge-glow: #56e8d0;
+  color: #f0f8f6;
+  text-align: center;
+  min-width: 0;
+  padding: 14px 8px 12px;
+  border: 1px solid #334747;
+  border-radius: 14px;
+  background: radial-gradient(ellipse at 50% 35%, #263434 0%, #161d1e 70%);
+  box-shadow: inset 0 1px #ffffff14;
+}
+.instrument-alert { --gauge-glow: #ffad77; }
+.instrument-gauge h2 { font-size: clamp(.8rem, 1.2vw, 1rem); line-height: 1.25; margin: 0; }
+.instrument-gauge small { display: block; color: #bccfcc; font-size: .75rem; line-height: 1.3; }
+.gauge-face { position: relative; aspect-ratio: 1; width: min(100%, 140px); margin: 2px auto -13px; }
+.gauge-arc,
+.gauge-ticks { position: absolute; inset: 0; border-radius: 50%; }
+.gauge-arc {
+  background: conic-gradient(from 225deg, var(--gauge-glow) var(--sweep), #465655 0 270deg, transparent 0);
+  mask: radial-gradient(transparent 61%, #000 62%);
+}
+.gauge-ticks {
+  inset: 8%;
+  background: repeating-conic-gradient(from 225deg, #b2c6c3 0 1.4deg, transparent 1.4deg 9deg);
+  mask: radial-gradient(transparent 64%, #000 66%) intersect,
+    conic-gradient(from 225deg, #000 0 270deg, transparent 0);
+}
+.gauge-needle {
+  position: absolute;
+  width: 2px;
+  height: 29%;
+  left: calc(50% - 1px);
+  bottom: 50%;
+  border-radius: 2px;
+  background: var(--gauge-glow);
+  box-shadow: 0 0 9px #55e4d053;
+  transform: rotate(var(--needle));
+  transform-origin: 50% 100%;
+}
+.gauge-hub { position: absolute; inset: 47%; border-radius: 50%; background: var(--gauge-glow); }
+.gauge-face strong {
+  position: absolute;
+  inset: 62% 0 auto;
+  font: 700 clamp(1.08rem, 2.2vw, 1.6rem)/1.15 ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  background: #192426;
+  border-radius: 4px;
+  width: fit-content;
+  padding: 0 .16em;
+  margin: auto;
+}
+.instrument-cluster {
+  grid-template-columns: minmax(115px, 1fr) minmax(0, 2fr) minmax(115px, 1fr);
+  padding: clamp(8px, 1.4vw, 16px);
+  background: linear-gradient(180deg, #303739, #101718);
+  border: 1px solid #475654;
+  border-radius: 18px;
+  box-shadow: inset 0 -3px 6px #0008;
+}
+.cluster-display {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: center;
+  gap: 9px;
+  min-width: 0;
+}
+.cluster-display .stat {
+  min-width: 0;
+  background: #152321;
+  border-color: #29413c;
+  padding: 11px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.cluster-display .stat strong {
+  color: #88f4df;
+  font: 700 clamp(1rem, 2.1vw, 1.85rem)/1.18 ui-monospace, monospace;
+}
+.cluster-display .stat small { color: #bdd4cf; font-size: .75rem; }
+.cluster-display .stat-label { color: #effaf8; font-size: .8rem; }
+.diagnostics {
+  color: #b7f9df;
+  padding: clamp(10px, 2vw, 18px);
+  margin-bottom: 18px;
+  border: 2px solid #4a5151;
+  border-radius: 16px;
+  background: #242a2a;
+  box-shadow: inset 0 -3px 8px #0008;
+}
+.diagnostics header {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 0 9px;
+  font: 700 .78rem/1.4 ui-monospace, monospace;
+}
+.diagnostics time { white-space: nowrap; color: #c1d3ce; }
+.diagnostics dl {
+  margin: 0;
+  padding: 0 clamp(10px, 2vw, 24px);
+  background: #10231e;
+  border: 1px solid #50766a;
+  border-radius: 7px;
+}
+.diagnostics dl > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+}
+.diagnostics dl > div + div { border-top: 1px solid #355c50; }
+.diagnostics dt { color: #e1f8ed; font-weight: 650; line-height: 1.35; }
+.diagnostics dt small { display: block; margin-top: 3px; color: #bad2c9; font-size: .75rem; font-weight: 400; }
+.diagnostics dd {
+  margin: 0;
+  text-align: right;
+  color: #9bf8ca;
+  font: 700 clamp(.94rem, 2vw, 1.55rem)/1.2 ui-monospace, monospace;
+  overflow-wrap: anywhere;
+}
+.diagnostics .diagnostic-alert dd { color: #ffb889; }
+.transfer-recipient { grid-column: 1 / -1; margin: 0; display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.transfer-recipient dt { font-size: .8rem; }
+.transfer-recipient dd { margin: 3px 0 0; font-weight: 650; overflow-wrap: anywhere; }
+@media (max-width: 840px) {
+  .instrument-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .instrument-cluster { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cluster-display { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (max-width: 380px) {
+  .diagnostics dl > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .diagnostics dd { text-align: left; }
+}
+</style>
+</head>
 <body>
 <p id="frameGate" class="frame-gate" hidden>Откройте CRM в отдельной вкладке.</p>
 
@@ -410,7 +547,7 @@ function upsertById(items,record){if(!record||typeof record.id!=='string'||!reco
 
 const $=id=>document.getElementById(id);
 const config=window.FIVEROX_PLATFORM_CONFIG||{};
-const roleLabels=Object.freeze({admin:'Владелец',owner_viewer:'Собственник',coordinator:'Координатор',editor:'Менеджер',viewer:'Просмотр своих карточек'});
+const roleLabels=Object.freeze({admin:'Владелец',owner_viewer:'Собственник',coordinator:'Координатор',editor:'Менеджер',viewer:'Просмотр своих карточек',dealer_rep:'Представитель дилера'});
 const publicRoutes=[['public-leads','▤','Список ЛИДов']];
 const isPublic=route=>publicRoutes.some(r=>r[0]===route);
 const isLoopback=['localhost','127.0.0.1','[::1]'].includes(location.hostname);
@@ -493,17 +630,17 @@ function duePill(due,closed=false){return due?pill(day(due),!closed&&due<db.toda
 function leadMatches(l){const q=query.toLocaleLowerCase('ru');return (!q||[l.name,l.city,l.id,l.profile,l.phones,l.manager].some(v=>String(v||'').toLocaleLowerCase('ru').includes(q)))&&(!filterStage||l.stage===filterStage||pendingMoves.has(l.id))&&(!filterManager||l.manager===filterManager)&&(!filterDue||(filterDue==='none'&&!l.due)||(filterDue==='today'&&l.due===db.today)||(filterDue==='late'&&l.due&&l.due<db.today&&!closedStages.has(l.stage))||(filterDue==='planned'&&l.due>db.today));}
 function leadFilters(){const managers=[...new Set(db.leads.map(l=>l.manager).filter(Boolean))].sort();return `<select id="stageFilter" aria-label="Этап">${option('','Все этапы',filterStage)}${options(db.stages,filterStage)}</select><select id="managerFilter" aria-label="Ответственный">${option('','Все ответственные',filterManager)}${options(managers,filterManager)}</select><select id="dueFilter" aria-label="Следующий контакт">${options([['','Любой срок'],['late','Просрочено'],['today','Сегодня'],['planned','Запланировано'],['none','Без даты']],filterDue)}</select>`;}
 
-function renderLeads(customers=false){const baseLeads=db.leads.filter(l=>customers?l.kind==='customer':l.kind!=='customer'),m=metrics({...db,leads:baseLeads}),matches=baseLeads.filter(leadMatches);return heading(customers?'Клиенты и точки':'Заявки',customers?'Компании на этапе «Клиент» и регулярное сопровождение':'Входящие компании и первый контакт',(isStaff()?btn(customers?'Добавить точку':'+ Новая заявка','new-lead',`data-write data-kind="${customers?'customer':'inquiry'}"`,'primary'):'')+(!customers&&session?.role==='coordinator'?btn('Массовое назначение','bulk-assignment','data-write'):'') )+`<div class="stats">${stat('Всего карточек',count(m.total),'Единая база компаний','accent')}${stat('В работе',count(m.active),'Открытые этапы воронки')}${stat('Клиенты',count(m.clients),'Этап «Клиент»')}${stat('Просроченные контакты',count(m.overdueCards.length),'Открытые карточки с датой в прошлом',m.overdueCards.length?'attention':'')}</div>`+(customers?'':`<div class="views" role="group" aria-label="Вид заявок"><button class="view-button ${mode==='board'?'active':''}" data-action="view-board" aria-pressed="${mode==='board'}">▦ Канбан</button><button class="view-button ${mode==='list'?'active':''}" data-action="view-list" aria-pressed="${mode==='list'}">☷ Список</button></div>`)+searchToolbar(leadFilters(),matches.length)+(customers||mode==='list'?`<section class="box table-box">${table(['Компания / точка','Этап','Ответственный','Следующий контакт','Следующий шаг','Оценка сделки'],matches.map(l=>[rowCompany(l),stagePill(l.stage),esc(l.manager||'Не назначен'),duePill(l.due,closedStages.has(l.stage)),esc(l.next||'—'),l.amount?money(l.amount):'—']))||empty('Карточки не найдены','Измените поиск или фильтры.')}</section>`:`${canEdit()?'<p class="selection-info">Перетаскивайте карточки между этапами. На телефоне этап можно изменить внутри карточки.</p>':''}<section class="board" aria-label="Воронка заявок" tabindex="0">${db.stages.map((stage,index)=>{const ls=matches.filter(l=>l.stage===stage);return `<div class="column" data-stage="${esc(stage)}" style="--stage:${colors[index%colors.length]}"><header class="column-head"><span>${esc(stage)}</span><span>${ls.length}</span></header>${ls.map(leadCard).join('')||'<div class="empty-column">Карточек пока нет</div>'}</div>`;}).join('')}</section>`);}
-function matchItem(item){const lead=db.leads.find(l=>l.id===item.leadId),q=query.toLocaleLowerCase('ru');return (!itemStatus||item.status===itemStatus)&&(!q||[lead?.name,lead?.city,item.id,item.title,item.item,item.dealer,item.manager,item.result].some(v=>String(v||'').toLocaleLowerCase('ru').includes(q)));}
+function renderLeads(customers=false){const baseLeads=db.leads.filter(l=>customers?l.kind==='customer':l.kind!=='customer'),m=metrics({...db,leads:baseLeads}),matches=baseLeads.filter(leadMatches);return heading(customers?'Клиенты и точки':'Заявки',customers?'Компании на этапе «Клиент» и регулярное сопровождение':'Входящие компании и первый контакт',(isStaff()?btn(customers?'Добавить точку':'+ Новая заявка','new-lead',`data-write data-kind="${customers?'customer':'inquiry'}"`,'primary'):'')+(!customers&&session?.role==='coordinator'?btn('Массовое назначение','bulk-assignment','data-write'):'') )+(customers?`<div class="stats">${stat('Всего карточек',count(m.total),'Единая база компаний','accent')}${stat('В работе',count(m.active),'Открытые этапы воронки')}${stat('Клиенты',count(m.clients),'Этап «Клиент»')}${stat('Просроченные контакты',count(m.overdueCards.length),'Открытые карточки с датой в прошлом',m.overdueCards.length?'attention':'')}</div>`:leadInstruments())+(customers?'':`<div class="views" role="group" aria-label="Вид заявок"><button class="view-button ${mode==='board'?'active':''}" data-action="view-board" aria-pressed="${mode==='board'}">▦ Канбан</button><button class="view-button ${mode==='list'?'active':''}" data-action="view-list" aria-pressed="${mode==='list'}">☷ Список</button></div>`)+searchToolbar(leadFilters(),matches.length)+(customers||mode==='list'?`<section class="box table-box">${table(['Компания / точка','Этап','Ответственный','Следующий контакт','Следующий шаг','Оценка сделки'],matches.map(l=>[rowCompany(l),stagePill(l.stage),esc(l.manager||'Не назначен'),duePill(l.due,closedStages.has(l.stage)),esc(l.next||'—'),l.amount?money(l.amount):'—']))||empty('Карточки не найдены','Измените поиск или фильтры.')}</section>`:`${canEdit()?'<p class="selection-info">Перетаскивайте карточки между этапами. На телефоне этап можно изменить внутри карточки.</p>':''}<section class="board" aria-label="Воронка заявок" tabindex="0">${db.stages.map((stage,index)=>{const ls=matches.filter(l=>l.stage===stage);return `<div class="column" data-stage="${esc(stage)}" style="--stage:${colors[index%colors.length]}"><header class="column-head"><span>${esc(stage)}</span><span>${ls.length}</span></header>${ls.map(leadCard).join('')||'<div class="empty-column">Карточек пока нет</div>'}</div>`;}).join('')}</section>`);}
+function matchItem(item){const lead=db.leads.find(l=>l.id===item.leadId),q=query.toLocaleLowerCase('ru');return (!itemStatus||item.status===itemStatus)&&(!q||[lead?.name,lead?.city,item.id,item.title,item.item,item.dealer,item.representative,item.manager,item.result].some(v=>String(v||'').toLocaleLowerCase('ru').includes(q)));}
 function itemFilter(statuses){return `<select id="itemStatus" aria-label="Статус">${option('','Все статусы',itemStatus)}${statuses.map(s=>option(s,statusLabels[s],itemStatus)).join('')}</select>`;}
 function renderActivities(kind=''){const titles={task:'План действий',visit:'Посещения',test:'Тесты плёнок',equipment:'Оборудование'},subs={task:'Независимые цели, сроки и исполнители по каждой точке',visit:'План и факт посещений, результаты и следующая дата',test:'Плёнка, тестирование, обратная связь и следующий шаг',equipment:'Потребность, договор, выдача и возврат'},type=kind||'task';const items=db.activities.filter(a=>(!kind||a.kind===kind)&&matchItem(a)).sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'));const all=db.activities.filter(a=>!kind||a.kind===kind),open=all.filter(a=>!closedActivities.has(a.status)),late=open.filter(a=>isOverdue(a,db.today));const actionLabel={task:'Целевое действие',visit:'Запланировать посещение',test:'Новый тест',equipment:'Новая потребность'}[type];const statuses=kind==='equipment'?['planned','issued','returned','cancelled']:!kind?['planned','in_progress','completed','issued','returned','cancelled']:['planned','in_progress','completed','cancelled'];return heading(titles[type],subs[type],canEdit()?btn('+ '+actionLabel,'new-activity',`data-kind="${type}" data-write`,'primary'):'')+`<div class="stats">${stat('Всего',count(all.length),'Записано в CRM','accent')}${stat('Открыто',count(open.length),'Запланировано и в работе')}${stat('Завершено',count(all.filter(a=>closedActivities.has(a.status)&&a.status!=='cancelled').length),'Результат зафиксирован')}${stat('Просрочено',count(late.length),'Требуют внимания',late.length?'attention':'')}</div>`+searchToolbar(itemFilter(statuses),items.length)+`<section class="box table-box">${table(['Действие','Точка','Срок / факт','Исполнитель','Статус','Периодичность',''],items.map(a=>[`${esc(a.title)}<div class="sub">${esc(activityNames[a.kind])}</div>`,leadButton(a.leadId),`${duePill(a.due,closedActivities.has(a.status))}${a.occurredAt?`<div class="sub">Факт: ${fullDay(a.occurredAt)}</div>`:''}`,esc(a.manager||'Не назначен'),activityPill(a),a.repeatDays?esc(a.repeatDays)+' дней':'Разовое',btn('Открыть','edit-item',`data-kind="activity" data-id="${esc(a.id)}"`,'small')]))||empty('Действий пока нет','Добавьте первое действие по клиенту.',canEdit()?btn(actionLabel,'new-activity',`data-kind="${type}" data-write`,'primary'):'')}</section>`+(kind==='equipment'?'<div class="note warning">Выдача оборудования требует заполненного договора. Оборудование учитывается отдельно от продаж материалов.</div>':'');}
-function renderTransfers(){const items=db.transfers.filter(matchItem).sort((a,b)=>(b.date||'').localeCompare(a.date||''));return heading('Передачи дилерам','Учёт передач дилерам и результатов',canCoordinate()?btn('+ Передать клиента','new-transfer','data-write','primary'):'')+searchToolbar(itemFilter(['planned','transferred','accepted','declined']),items.length)+`<section class="box table-box">${table(['Клиент','Дилер','Исполнитель','Статус','Дата передачи','Следующий контакт',''],items.map(t=>[leadButton(t.leadId),esc(t.dealer),esc(t.manager||'Не назначен'),pill(statusLabels[t.status],t.status==='accepted'?'green':t.status==='declined'?'red':'blue'),fullDay(t.date),duePill(t.nextContact,t.status==='declined'),btn('Открыть','edit-item',`data-kind="transfer" data-id="${esc(t.id)}"`,'small')]))||empty('Передач пока нет',canCoordinate()?'Укажите дилера, исполнителя и срок.':'Здесь появятся передачи по доступным клиентам.',canCoordinate()?btn('Передать клиента','new-transfer','data-write','primary'):'')}</section><div class="note">Передача сохраняет связь с карточкой клиента. Это учётная запись. Она не открывает доступ дилеру: правами сотрудников управляет владелец в разделе «Доступ».</div>`;}
+
 function renderSales(){const items=db.sales.filter(matchItem).sort((a,b)=>b.date.localeCompare(a.date)),m=metrics(db);return heading('Продажи','Каждая покупка — отдельная запись с продавцом, складом и источником',canEdit()?btn('+ Записать продажу','new-sale','data-write','primary'):'')+`<div class="stats">${stat('Подтверждённые продажи',money(m.revenue),'Материалы и услуги','accent')}${stat('Покупок',count(m.sales.length),'Только подтверждённые записи')}${stat('Покупающих точек',count(m.buyers),'Есть подтверждённая покупка')}${stat('Средняя покупка',m.sales.length?money(m.revenue/m.sales.length):'Нет данных','Сумма подтверждённых продаж / покупки')}</div>`+searchToolbar(itemFilter(['planned','confirmed','cancelled']),items.length)+`<section class="box table-box">${salesTable(items)||empty('Продаж пока нет','Запишите реальную покупку, чтобы видеть результаты.',canEdit()?btn('Записать продажу','new-sale','data-write','primary'):'')}</section><div class="note">Оценка сделки в карточке не является продажей. В выручку входят только подтверждённые материалы и услуги; отменённые записи и оборудование исключены.</div>`;}
 function salesTable(items){return table(['Дата','Точка','Товар / услуга','Количество × цена','Сумма','Продавец / склад','Статус / источник',''],items.map(s=>[fullDay(s.date),leadButton(s.leadId),`${esc(s.item)}<div class="sub">${s.category==='material'?'Материал':'Услуга'}</div>`,`${count(s.quantity)} ${esc(s.unit||'')} × ${money(s.unitPrice)}`,`<strong class="inline-value">${money(saleAmount(s))}</strong>`,`${esc(s.seller)}<div class="sub">${esc(s.warehouse)}</div>`,`${pill(statusLabels[s.status],s.status==='confirmed'?'green':s.status==='cancelled'?'red':'blue')}<div class="sub">${esc(s.source)}</div>`,btn('Открыть','edit-item',`data-kind="sale" data-id="${esc(s.id)}"`,'small')]));}
 function activityCard(a){return `<article class="action-item"><div><h3>${esc(a.title)}</h3><p>${esc(db.leads.find(l=>l.id===a.leadId)?.name||'Клиент')} · ${esc(a.manager||'Не назначен')}</p><p>${day(a.due)} · ${esc(activityNames[a.kind])}</p></div>${btn('Открыть','edit-item',`data-kind="activity" data-id="${esc(a.id)}"`,'small')}</article>`;}
-function renderAnalytics(){const m=metrics(db),months=monthlyRevenue(db.sales,db.today),max=Math.max(...months.map(x=>x.amount),1),late=m.overdueActions.sort((a,b)=>a.due.localeCompare(b.due));return heading('Аналитика','Реальные записи CRM, текущая воронка и результаты сопровождения')+`<div class="stats">${stat('Накопленная выручка',money(m.revenue),'Подтверждённые материалы и услуги','accent')}${stat('RR · окно 60 дней',m.rr===null?'Нет данных':m.rr+'%',`${m.rrRepeats} из ${m.rrBase} завершённых окон`)}${stat('Покупающие точки',count(m.buyers),'Есть подтверждённая покупка')}${stat('Просроченные действия',count(late.length),'Незавершённые действия со сроком в прошлом',late.length?'attention':'')}</div><div class="analytics-grid"><section class="box"><h2>Распределение по этапам</h2>${db.stages.map((stage,i)=>{const n=db.leads.filter(l=>l.stage===stage).length;return `<div class="bar-row"><span>${esc(stage)}</span><div class="bar-track"><div class="bar-fill" style="width:${m.total?n/m.total*100:0}%;background:${colors[i%colors.length]}"></div></div><strong>${n}</strong></div>`;}).join('')}<p class="chart-legend">Текущее состояние карточек. Для расчёта конверсии нужна история переходов за выбранный период.</p></section><section class="box"><h2>Подтверждённые продажи по месяцам</h2>${m.sales.length?`<div class="monthly-chart" role="img" aria-label="Продажи за последние шесть месяцев: ${esc(months.map(x=>x.month+' '+money(x.amount)).join('; '))}">${months.map(x=>`<div class="month-col"><strong>${x.amount?money(x.amount):'—'}</strong><div class="month-bar" style="height:${Math.max(2,x.amount/max*125)}px"></div></div>`).join('')}</div><div class="month-labels">${months.map(x=>`<span>${esc(new Intl.DateTimeFormat('ru-RU',{month:'short'}).format(new Date(x.month+'-15T12:00:00Z')))}</span>`).join('')}</div>`:'<div class="empty-chart">График появится после первой подтверждённой продажи</div>'}<p class="chart-legend">Накопленная выручка не является прибылью или прогнозным LTV.</p></section></div><section class="box"><div class="box-header"><h2>Требуют внимания</h2>${btn('План действий','navigate','data-screen="plan"','small')}</div><div class="action-stack">${late.slice(0,5).map(activityCard).join('')||empty('Просроченных действий нет','Планируйте следующие шаги, чтобы сопровождение было регулярным.')}</div></section><section class="box table-box">${table(['Клиент','Первая покупка','Покупок','Накопленная выручка','RR · 60 дней'],m.cohorts.sort((a,b)=>b.revenue-a.revenue).map(c=>[leadButton(c.leadId),fullDay(c.first),count(c.count),money(c.revenue),pill(c.complete?(c.repeat?'Повторил':'Не повторил'):'Окно ещё не завершено',c.complete?(c.repeat?'green':'orange'):'blue')]))||empty('История покупок пока пуста','Клиентская аналитика рассчитывается только по подтверждённым продажам.')}</section><p class="chart-legend">RR: доля клиентов с повторной покупкой в течение 60 дней после первой. В знаменатель входят только клиенты с завершённым окном наблюдения. Ручная отчётность может быть неполной.</p>`;}
-function drawNav(){const counts=db?{leads:db.leads.filter(l=>!closedStages.has(l.stage)).length,plan:db.activities.filter(item=>!closedActivities.has(item.status)).length}:{};const item=([route,icon,label],publicRoute=false)=>`<button class="nav-item ${publicRoute?'public ':''}${screen===route?'active':''}" data-action="navigate" data-screen="${route}" ${screen===route?'aria-current="page"':''}><span class="nav-icon" aria-hidden="true">${icon}</span><span>${label}</span>${counts[route]?`<span class="nav-badge">${count(counts[route])}</span>`:''}</button>`;$('nav').innerHTML=`${publicRoutes.map(route=>item(route,true)).join('')}<div class="public-section-label">РАБОТА С КЛИЕНТАМИ</div>${routes.filter(r=>r[0]!=='access'||session?.role==='admin').map(r=>item(r)).join('')}${isStaff()?'<button type="button" class="nav-item" data-action="manager-guide" aria-haspopup="dialog"><span class="nav-icon" aria-hidden="true">?</span><span>Инструкция менеджера</span></button>':''}${canCoordinate()?'<button type="button" class="nav-item" data-action="coordinator-guide" aria-haspopup="dialog"><span class="nav-icon" aria-hidden="true">?</span><span>Инструкция координатора</span></button>':''}`;$('breadcrumb').textContent=allRoutes().find(r=>r[0]===screen)?.[2]||'Рынок региона';document.title=$('breadcrumb').textContent+' · FIVEROX';$('sidebarCount').textContent=db?countLabel(db.leads.length,'компания','компании','компаний')+(isStaff()?' в базе':' · доступны вам'):'Открытый каталог';$('refreshWorkspace').hidden=!session||isPublic(screen);}
-function renderRaw(){drawNav();$('publicLeadCatalog').hidden=!isPublic(screen);if(isPublic(screen)){renderPublicLeads();return;}if(!session){if($('authScreen').hidden||!emailAddress)showSignIn();return;}$('authScreen').hidden=true;$('main').hidden=false;if(!db){$('main').innerHTML='<div class="loading-state">Загружаю рабочие данные…</div>';return;}const renders={leads:()=>renderLeads(),customers:()=>renderLeads(true),plan:()=>renderActivities(),visits:()=>renderActivities('visit'),tests:()=>renderActivities('test'),equipment:()=>renderActivities('equipment'),transfers:renderTransfers,sales:renderSales,analytics:renderAnalytics,access:renderAccess,'manager-report':renderManagerReport};$('main').innerHTML=(renders[screen]||renders.leads)();$('main').insertAdjacentHTML('afterbegin','<p class="scope-note">CRM Дагестан · рабочие данные сохраняются в закрытую Google Таблицу. Доступом управляет владелец.</p>');setSaving(saving);}
+function renderAnalytics(){const m=metrics(db),months=monthlyRevenue(db.sales,db.today),max=Math.max(...months.map(x=>x.amount),1),late=m.overdueActions.sort((a,b)=>a.due.localeCompare(b.due));return heading('Аналитика','Реальные записи CRM, текущая воронка и результаты сопровождения')+diagnosticReadings(m,late)+`<div class="analytics-grid"><section class="box"><h2>Распределение по этапам</h2>${db.stages.map((stage,i)=>{const n=db.leads.filter(l=>l.stage===stage).length;return `<div class="bar-row"><span>${esc(stage)}</span><div class="bar-track"><div class="bar-fill" style="width:${m.total?n/m.total*100:0}%;background:${colors[i%colors.length]}"></div></div><strong>${n}</strong></div>`;}).join('')}<p class="chart-legend">Текущее состояние карточек. Для расчёта конверсии нужна история переходов за выбранный период.</p></section><section class="box"><h2>Подтверждённые продажи по месяцам</h2>${m.sales.length?`<div class="monthly-chart" role="img" aria-label="Продажи за последние шесть месяцев: ${esc(months.map(x=>x.month+' '+money(x.amount)).join('; '))}">${months.map(x=>`<div class="month-col"><strong>${x.amount?money(x.amount):'—'}</strong><div class="month-bar" style="height:${Math.max(2,x.amount/max*125)}px"></div></div>`).join('')}</div><div class="month-labels">${months.map(x=>`<span>${esc(new Intl.DateTimeFormat('ru-RU',{month:'short'}).format(new Date(x.month+'-15T12:00:00Z')))}</span>`).join('')}</div>`:'<div class="empty-chart">График появится после первой подтверждённой продажи</div>'}<p class="chart-legend">Накопленная выручка не является прибылью или прогнозным LTV.</p></section></div><section class="box"><div class="box-header"><h2>Требуют внимания</h2>${btn('План действий','navigate','data-screen="plan"','small')}</div><div class="action-stack">${late.slice(0,5).map(activityCard).join('')||empty('Просроченных действий нет','Планируйте следующие шаги, чтобы сопровождение было регулярным.')}</div></section><section class="box table-box">${table(['Клиент','Первая покупка','Покупок','Накопленная выручка','RR · 60 дней'],m.cohorts.sort((a,b)=>b.revenue-a.revenue).map(c=>[leadButton(c.leadId),fullDay(c.first),count(c.count),money(c.revenue),pill(c.complete?(c.repeat?'Повторил':'Не повторил'):'Окно ещё не завершено',c.complete?(c.repeat?'green':'orange'):'blue')]))||empty('История покупок пока пуста','Клиентская аналитика рассчитывается только по подтверждённым продажам.')}</section><p class="chart-legend">RR: доля клиентов с повторной покупкой в течение 60 дней после первой. В знаменатель входят только клиенты с завершённым окном наблюдения. Ручная отчётность может быть неполной.</p>`;}
+function drawNav(){const counts=db?{leads:db.leads.filter(l=>!closedStages.has(l.stage)).length,plan:db.activities.filter(item=>!closedActivities.has(item.status)).length}:{};const item=([route,icon,label],publicRoute=false)=>`<button class="nav-item ${publicRoute?'public ':''}${screen===route?'active':''}" data-action="navigate" data-screen="${route}" ${screen===route?'aria-current="page"':''}><span class="nav-icon" aria-hidden="true">${icon}</span><span>${label}</span>${counts[route]?`<span class="nav-badge">${count(counts[route])}</span>`:''}</button>`;$('nav').innerHTML=`${publicRoutes.map(route=>item(isDealerRepresentative()?[route[0],route[1],'Открытый каталог']:route,true)).join('')}<div class="public-section-label">РАБОТА С КЛИЕНТАМИ</div>${routes.filter(r=>r[0]!=='access'||session?.role==='admin').map(r=>item(r)).join('')}${canReadManagerGuide()?'<button type="button" class="nav-item" data-action="manager-guide" aria-haspopup="dialog"><span class="nav-icon" aria-hidden="true">?</span><span>Инструкция менеджера</span></button>':''}${canCoordinate()?'<button type="button" class="nav-item" data-action="coordinator-guide" aria-haspopup="dialog"><span class="nav-icon" aria-hidden="true">?</span><span>Инструкция координатора</span></button>':''}`;$('breadcrumb').textContent=allRoutes().find(r=>r[0]===screen)?.[2]||'Рынок региона';document.title=$('breadcrumb').textContent+' · FIVEROX';$('sidebarCount').textContent=db?countLabel(db.leads.length,'компания','компании','компаний')+(isStaff()?' в базе':' · доступны вам'):'Открытый каталог';$('refreshWorkspace').hidden=!session||isPublic(screen);}
+function renderRaw(){drawNav();$('publicLeadCatalog').hidden=!isPublic(screen);if(isPublic(screen)){renderPublicLeads();return;}if(!session){if($('authScreen').hidden||!emailAddress)showSignIn();return;}$('authScreen').hidden=true;$('main').hidden=false;if(!db){$('main').innerHTML='<div class="loading-state">Загружаю рабочие данные…</div>';return;}const renders={leads:()=>renderLeads(),customers:()=>renderLeads(true),plan:()=>renderActivities(),visits:()=>renderActivities('visit'),tests:()=>renderActivities('test'),equipment:()=>renderActivities('equipment'),transfers:renderTransfers,sales:renderSales,analytics:renderAnalytics,access:renderAccess,'manager-report':renderManagerReport};$('main').innerHTML=(renders[screen]||renders.leads)();$('main').insertAdjacentHTML('afterbegin','<p class="scope-note">'+(isDealerRepresentative()?'Только просмотр · переданные вам клиенты':'CRM Дагестан · рабочие данные сохраняются в закрытую Google Таблицу. Доступом управляет владелец.')+'</p>');setSaving(saving);}
 
 function closeMenu(){$('sidebar').classList.remove('open');$('navBackdrop').hidden=true;$('menuToggle').setAttribute('aria-expanded','false');}
 $('menuToggle').addEventListener('click',()=>{const on=!$('sidebar').classList.contains('open');$('sidebar').classList.toggle('open',on);$('navBackdrop').hidden=!on;$('menuToggle').setAttribute('aria-expanded',String(on));});$('navBackdrop').addEventListener('click',closeMenu);
@@ -529,17 +666,17 @@ $('cardBody').addEventListener('submit',async event=>{event.preventDefault();if(
 
 function newLead(kind='inquiry'){if(!canEdit()||saving)return;openModal('Новая заявка','lead',null,`<div class="form-grid">${inputField('Компания / точка','name','','text',true,'maxlength="254"',true)}${inputField('Населённый пункт','city','','text',false,'maxlength="254"')}${inputField('Услуги / профиль','profile','','text',false,'maxlength="500"')}${inputField('Адрес','address','','text',false,'maxlength="500"',true)}${inputField('Телефоны','phones','','text',false,'maxlength="500"')}${inputField('Почта, сайт, мессенджеры','channels','','text',false,'maxlength="1000"')}${selectField('Этап','stage',db.stages,kind==='customer'?'Клиент':db.stages[0],true)}${assigneeField(canCoordinate()?'':session.email)}${inputField('Следующий контакт','due','','date')}${inputField('Следующий шаг','next','','text',false,'maxlength="500"')}${textField('Заметка менеджера','note')}${inputField('Оценка сделки, ₽','amount','','number',false,'min="0" step="0.01" max="1000000000000"')}${inputField('Причина отказа','reason','','text',false,'maxlength="500"')}</div>`);}
 function openActivity(kind='task',leadId='',record=null,prefill=null){if(saving||(!record&&!canEdit()))return;const a=record||prefill||{leadId,kind,title:'',status:'planned',due:'',occurredAt:'',manager:'',note:'',result:'',equipment:'',quantity:0,contract:'',repeatDays:0};const isEquipment=a.kind==='equipment',status=isEquipment?['planned','issued','returned','cancelled']:['planned','in_progress','completed','cancelled'];const titleLabel={task:'Цель действия',visit:'Цель посещения',test:'Плёнка / цель теста',equipment:'Потребность'}[a.kind];openModal((record?'Изменить: ':'')+activityNames[a.kind],'activity',record,`<div class="form-grid">${leadSelect(a.leadId)}<input type="hidden" name="kind" value="${a.kind}">${inputField(titleLabel,'title',a.title,'text',true,'maxlength="254"',true)}${selectField('Статус','status',status.map(s=>[s,statusLabels[s]]),a.status,true)}${inputField('Ответственный','manager',a.manager,'text',false,'maxlength="254"')}${inputField(a.kind==='visit'?'Плановая дата посещения':'Срок','due',a.due,'date')}${inputField(a.kind==='visit'?'Фактическая дата посещения':'Дата выполнения / выдачи','occurredAt',a.occurredAt,'date')}${inputField('Периодичность, дней','repeatDays',a.repeatDays||0,'number',false,'min="0" max="3650" step="1"')}${isEquipment?inputField('Количество','quantity',a.quantity,'number',false,'min="0" step="0.01"'):''}${isEquipment?inputField('Оборудование','equipment',a.equipment,'text',true,'maxlength="500"',true)+inputField('Договор на оборудование','contract',a.contract,'text',false,'maxlength="500"',true):''}${textField(a.kind==='test'?'Обратная связь / результат теста':'Результат','result',a.result)}${textField('Примечание','note',a.note)}</div><div class="note ${isEquipment?'warning':''}">${isEquipment?'Для статуса «Выдано» нужны договор, наименование оборудования и количество больше нуля.':'У каждого действия собственные срок, ответственный и результат. Выполнение одного действия не закрывает другие.'} Периодичность 0 — разовое действие.</div>${record&&closedActivities.has(a.status)&&a.status!=='cancelled'&&a.repeatDays>0?`<div class="button-row">${btn('Запланировать следующее','repeat-activity',`data-id="${esc(a.id)}"`,'small')}</div>`:''}`);}
-function openTransfer(leadId='',record=null){if(saving||(!record&&!canCoordinate()))return;const t=record||{leadId,dealer:'',manager:'',status:'planned',date:db.today,nextContact:'',note:''};openModal(record?'Передача клиента':'Передать клиента дилеру','transfer',record,`<div class="form-grid">${leadSelect(t.leadId)}${inputField('Дилер','dealer',t.dealer,'text',true,'maxlength="254"',true)}${inputField('Ответственный исполнитель','manager',t.manager,'text',false,'maxlength="254"')}${selectField('Статус передачи','status',['planned','transferred','accepted','declined'].map(s=>[s,statusLabels[s]]),t.status,true)}${inputField('Дата передачи','date',t.date,'date')}${inputField('Следующий контакт','nextContact',t.nextContact,'date')}${textField('Следующий шаг / результат','note',t.note)}</div><div class="note">Назначение, принятие и результат фиксируются отдельно. Для выдачи доступа добавьте сотрудника в разделе «Доступ» и назначьте его ответственным в карточке.</div>`);}
+
 function openSale(leadId='',record=null){if(saving||(!record&&!canEdit()))return;const s=record||{leadId,date:db.today,item:'',category:'material',quantity:1,unit:'рулон',unitPrice:0,seller:'',warehouse:'',source:'',status:'confirmed',note:''};openModal(record?'Продажа':'Записать продажу','sale',record,`<div class="form-grid">${leadSelect(s.leadId)}${inputField('Дата продажи','date',s.date,'date',true)}${selectField('Статус','status',['planned','confirmed','cancelled'].map(s=>[s,statusLabels[s]]),s.status,true)}${inputField('Товар / услуга','item',s.item,'text',true,'maxlength="500"',true)}${selectField('Категория','category',[['material','Материал'],['service','Услуга']],s.category,true)}${selectField('Единица','unit',['рулон','метр','шт.','услуга'],s.unit||(s.category==='service'?'услуга':'рулон'),true)}${inputField('Количество','quantity',s.quantity,'number',true,'min="0.01" step="0.01"')}${inputField('Цена за единицу, ₽','unitPrice',s.unitPrice,'number',true,'min="0" step="0.01"')}${inputField('Продавец','seller',s.seller,'text',true,'maxlength="254"')}${inputField('Склад отгрузки','warehouse',s.warehouse,'text',true,'maxlength="254"')}${inputField('Источник данных','source',s.source,'text',true,'maxlength="254" placeholder="Например, отчёт дилера"')}${textField('Примечание','note',s.note)}</div><div class="amount-total"><span>Сумма продажи</span><strong id="saleTotal">${money(saleAmount(s))}</strong></div><div class="note">Выручка рассчитывается по подтверждённым продажам материалов и услуг. Выдачу оборудования записывайте в разделе «Оборудование».</div>`);if(modal?.kind==='sale')modal.category=s.category;}
 function openModal(title,kind,record,html){if(isCardDirty()){toast('Сначала сохраните изменения в карточке.',true);return;}if(isModalDirty()&&!discardChanges())return;if($('editorDialog').open)$('editorDialog').close();modal={kind,original:record?structuredClone(record):null,initial:''};$('dialogTitle').textContent=title;$('dialogBody').innerHTML=html;$('dialogStatus').textContent='';$('dialogStatus').classList.remove('error');$('dialogSubmit').textContent='Сохранить';setFormBusy($('entityForm'),false);applyEntityPermission();modal.initial=modalValues();$('editorDialog').showModal();}
 function closeModal(force=false){if(!force&&!discardChanges())return;$('editorDialog').close();$('dialogBody').replaceChildren();modal=null;}
 $('editorDialog').addEventListener('cancel',event=>{event.preventDefault();closeModal();});
 $('entityForm').addEventListener('input',event=>{if(modal?.kind==='sale'&&['quantity','unitPrice'].includes(event.target.name))$('saleTotal').textContent=money(saleAmount(Object.fromEntries(new FormData($('entityForm')))));});
 $('entityForm').addEventListener('change',event=>{if(modal?.kind==='bulk-assignment'&&event.target.name==='assignmentManager'){accessStatus('dialogStatus','');return loadBulkPreview(modal,event.target.value);}if(modal?.kind==='sale'&&event.target.name==='category'){const unit=$('entityForm').elements.unit,prior=modal.category==='service'?'услуга':'рулон';if(unit.value===prior)unit.value=event.target.value==='service'?'услуга':'рулон';modal.category=event.target.value;}});
-$('entityForm').addEventListener('submit',async event=>{event.preventDefault();if(modal?.kind==='access')return submitAccess(event);if(modal?.kind==='bulk-assignment')return submitBulkAssignment();if(!modal||!canEdit()||saving||(modal.kind==='transfer'&&!canCoordinate()))return;const kind=modal.kind,original=modal.original,values=Object.fromEntries(new FormData(event.target));let record;if(kind==='lead')record={name:values.name,city:values.city,address:values.address,profile:values.profile,phones:values.phones,channels:values.channels,links:['',''],stage:values.stage,manager:values.manager,due:values.due,next:values.next,last:'',note:values.note,amount:values.amount,reason:values.reason};else if(kind==='activity')record={...(original?{id:original.id}:{}),leadId:values.leadId,kind:values.kind,title:values.title,status:values.status,due:values.due,occurredAt:values.occurredAt,manager:values.manager,note:values.note,result:values.result,equipment:values.equipment||'',quantity:Number(values.quantity||0),contract:values.contract||'',repeatDays:Number(values.repeatDays||0)};else if(kind==='transfer')record={...(original?{id:original.id}:{}),leadId:values.leadId,dealer:values.dealer,manager:values.manager,status:values.status,date:values.date,nextContact:values.nextContact,note:values.note};else if(kind==='sale')record={...(original?{id:original.id}:{}),leadId:values.leadId,date:values.date,item:values.item,category:values.category,quantity:Number(values.quantity),unit:values.unit,unitPrice:Number(values.unitPrice),seller:values.seller,warehouse:values.warehouse,source:values.source,status:values.status,note:values.note};else return;const view=viewId;setSaving(true);accessStatus('dialogStatus','Сохраняю…');try{const saved=kind==='lead'?await write('crmCreateLead',[record],'new-lead'):await write('crmItemSave',[kind,original,record],kind+':'+(original?.id||'new'));if(kind==='lead'){upsertById(db.leads,normalizePilotLead(saved));}else{upsertById(kind==='activity'?db.activities:kind==='sale'?db.sales:db.transfers,saved);if(current)current._historyStale=true;}closeModal(true);render();toast('Сохранено в Google Таблице · '+(lastWriteMilliseconds/1000).toLocaleString('ru-RU',{minimumFractionDigits:1,maximumFractionDigits:1})+' с');if(kind==='lead'&&saved?.id){closeCard(true);setSaving(false);await openCard(saved.id);}else if(current){renderDrawer();}}catch(error){if(error!==abandoned&&view===viewId)accessStatus('dialogStatus',errorText(error),true);}finally{if(view===viewId)setSaving(false);}});
+$('entityForm').addEventListener('submit',async event=>{event.preventDefault();if(modal?.kind==='access')return submitAccess(event);if(modal?.kind==='bulk-assignment')return submitBulkAssignment();if(!modal||!canEdit()||saving||(modal.kind==='transfer'&&!canCoordinate()))return;const kind=modal.kind,original=modal.original,values=Object.fromEntries(new FormData(event.target));let record;if(kind==='lead')record={name:values.name,city:values.city,address:values.address,profile:values.profile,phones:values.phones,channels:values.channels,links:['',''],stage:values.stage,manager:values.manager,due:values.due,next:values.next,last:'',note:values.note,amount:values.amount,reason:values.reason};else if(kind==='activity')record={...(original?{id:original.id}:{}),leadId:values.leadId,kind:values.kind,title:values.title,status:values.status,due:values.due,occurredAt:values.occurredAt,manager:values.manager,note:values.note,result:values.result,equipment:values.equipment||'',quantity:Number(values.quantity||0),contract:values.contract||'',repeatDays:Number(values.repeatDays||0)};else if(kind==='transfer')record={...(original?{id:original.id}:{}),leadId:values.leadId,dealer:values.dealer,representative:values.representative,manager:values.manager,status:values.status,date:values.date,nextContact:values.nextContact,note:values.note};else if(kind==='sale')record={...(original?{id:original.id}:{}),leadId:values.leadId,date:values.date,item:values.item,category:values.category,quantity:Number(values.quantity),unit:values.unit,unitPrice:Number(values.unitPrice),seller:values.seller,warehouse:values.warehouse,source:values.source,status:values.status,note:values.note};else return;const view=viewId;setSaving(true);accessStatus('dialogStatus','Сохраняю…');try{const saved=kind==='lead'?await write('crmCreateLead',[record],'new-lead'):await write('crmItemSave',[kind,original,record],kind+':'+(original?.id||'new'));if(kind==='lead'){upsertById(db.leads,normalizePilotLead(saved));}else{upsertById(kind==='activity'?db.activities:kind==='sale'?db.sales:db.transfers,saved);if(current)current._historyStale=true;}closeModal(true);render();toast('Сохранено в Google Таблице · '+(lastWriteMilliseconds/1000).toLocaleString('ru-RU',{minimumFractionDigits:1,maximumFractionDigits:1})+' с');if(kind==='lead'&&saved?.id){closeCard(true);setSaving(false);await openCard(saved.id);}else if(current){renderDrawer();}}catch(error){if(error!==abandoned&&view===viewId)accessStatus('dialogStatus',errorText(error),true);}finally{if(view===viewId)setSaving(false);}});
 
 function openItem(kind,id){const pool=kind==='activity'?db.activities:kind==='sale'?db.sales:db.transfers,item=pool.find(x=>x.id===id);if(!item){toast('Запись не найдена. Обновите данные.',true);return;}if(kind==='activity')openActivity(item.kind,item.leadId,item);else if(kind==='sale')openSale(item.leadId,item);else openTransfer(item.leadId,item);}
-function help(){if(!discardChanges())return;openModal('Как работать с платформой','help',null,`<div class="help-grid"><section class="help-step"><b>Рынок и модель продаж</b><p>Исследование региона и калькулятор доступны без входа. Параметры корзины сохраняются только в вашем браузере.</p></section><section class="help-step"><b>Карточки и сохранение</b><p>После входа откройте компанию, измените этап, следующий шаг или заметку. Подтверждение появляется после ответа сервера. Журнал хранит автора, время и значения до/после.</p></section><section class="help-step"><b>План и результаты</b><p>Действия, посещения, тесты, оборудование и продажи сохраняются отдельными записями. Этап «Клиент» помещает карточку в список клиентов.</p></section><section class="help-step"><b>Доступ и обновление</b><p>Добавляйте и отключайте сотрудников в разделе «Доступ». Назначайте ответственного в карточке компании. Сессия сохраняется до 12 часов в этой вкладке и проверяется сервером. Кнопка обновления перечитывает данные, включая ручные изменения таблицы.</p></section><section class="help-step"><b>Передачи</b><p>Раздел ведёт учёт передач и результатов. Сотрудник получает только назначенные ему компании. Учётная передача дилеру сама по себе не меняет ответственного.</p></section></div>`);$('dialogSubmit').hidden=true;}
+function help(){if(!discardChanges())return;openModal('Как работать с платформой','help',null,`<div class="help-grid"><section class="help-step"><b>Рынок и модель продаж</b><p>Исследование региона и калькулятор доступны без входа. Параметры корзины сохраняются только в вашем браузере.</p></section><section class="help-step"><b>Карточки и сохранение</b><p>После входа откройте компанию, измените этап, следующий шаг или заметку. Подтверждение появляется после ответа сервера. Журнал хранит автора, время и значения до/после.</p></section><section class="help-step"><b>План и результаты</b><p>Действия, посещения, тесты, оборудование и продажи сохраняются отдельными записями. Этап «Клиент» помещает карточку в список клиентов.</p></section><section class="help-step"><b>Доступ и обновление</b><p>Добавляйте и отключайте сотрудников в разделе «Доступ». Назначайте ответственного в карточке компании. Сессия сохраняется до 12 часов в этой вкладке и проверяется сервером. Кнопка обновления перечитывает данные, включая ручные изменения таблицы.</p></section><section class="help-step"><b>Передачи</b><p>Раздел ведёт учёт передач и результатов. Сотрудник получает только назначенные ему компании. Переданный клиент появляется у выбранного представителя. Ответственный менеджер продолжает вести карточку.</p></section></div>`);$('dialogSubmit').hidden=true;}
 document.addEventListener('click',async event=>{const button=event.target.closest('[data-action]');if(!button)return;const action=button.dataset.action;
   if(action==='close-card')return closeCard();if(action==='close-dialog')return closeModal();
   if(action==='help')return help();
@@ -580,7 +717,7 @@ window.addEventListener('beforeunload',event=>{if(saving||pendingMoves.size||isC
 let geoScope='all';
 function applyEntityPermission(){
   if(!modal)return;
-  const readOnly=modal.kind==='transfer'?!canCoordinate():!canEdit();
+  const readOnly=modal.kind==='transfer-info'||(modal.kind==='transfer'?!canCoordinate():!canEdit());
   for(const field of $('dialogBody').querySelectorAll('input,select,textarea'))field.disabled=saving||readOnly;
   $('dialogSubmit').hidden=readOnly;
   $('dialogSubmit').disabled=saving||readOnly;
@@ -600,7 +737,7 @@ function renderAccess(){
   if(session?.role!=='admin')return empty('Доступ ограничен','Сотрудников добавляет владелец.');
   const actions = btn('+ Добавить сотрудника','new-user','','primary') + btn('Массовое назначение','bulk-assignment');
   return heading('Доступ сотрудников','Добавление в реестр не отправляет приглашение. Передайте сотруднику адрес кабинета.',actions)+
-    `<section class="box table-box">${table(['Сотрудник','Роль','Доступ','Примечание',''],(db.users||[]).map(u=>[`${esc(u.name||u.email)}<div class="sub">${esc(u.email)}</div>`,esc(roleLabels[u.role]),pill(u.active?'Включён':'Отключён',u.active?'green':'red'),esc(u.note||'—'),u.owner?'Владелец':btn('Изменить','edit-user',`data-email="${esc(u.email)}"`,'small')]))}</section><div class="note">Собственник видит всю рабочую базу в режиме просмотра. Координатор ведёт всю базу, назначает ответственных и оформляет передачи дилерам. Менеджер ведёт свои карточки и добавляет новые на себя. Доступами управляет владелец.</div>
+    `<section class="box table-box">${table(['Сотрудник','Роль','Доступ','Примечание',''],(db.users||[]).map(u=>[`${esc(u.name||u.email)}<div class="sub">${esc(u.email)}</div>`,esc(roleLabels[u.role]),pill(u.active?'Включён':'Отключён',u.active?'green':'red'),esc(u.note||'—'),u.owner?'Владелец':btn('Изменить','edit-user',`data-email="${esc(u.email)}"`,'small')]))}</section><div class="note">Собственник видит всю рабочую базу в режиме просмотра. Координатор ведёт всю базу, назначает ответственных и оформляет передачи дилерам. Менеджер ведёт свои карточки. Представитель дилера смотрит переданных клиентов и результаты работы по ним. Доступами управляет владелец.</div>
     <section class="box table-box">
       <h2>Проверка отправки кода</h2>
       <form id="mailDeliveryCheck" class="access-form">
@@ -656,9 +793,9 @@ function assigneeField(value='',required=false){
 function openUser(record=null){
   if(session?.role!=='admin'||saving)return;
   const u=record||{email:'',role:'editor',active:true,name:'',note:''};
-  const roles=[['editor','Менеджер · назначенные компании'],['coordinator','Координатор · работа со всей базой'],['owner_viewer','Собственник · просмотр всей базы']];
+  const roles=[['editor','Менеджер · назначенные компании'],['dealer_rep','Представитель дилера · просмотр переданных клиентов'],['coordinator','Координатор · работа со всей базой'],['owner_viewer','Собственник · просмотр всей базы']];
   if(u.role==='viewer')roles.push(['viewer','Просмотр назначенных компаний']);
-  openModal(record?'Изменить доступ':'Добавить сотрудника','access',record,`<div class="form-grid">${inputField('Email для входа','email',u.email,'email',true,'maxlength="254"'+(record?' readonly':''),true)}${inputField('Имя','name',u.name,'text',false,'maxlength="254"',true)}${selectField('Роль','role',roles,u.role,true,true)}${selectField('Доступ','active',[['true','Включён'],['false','Отключён']],String(u.active),true,true)}${textField('Примечание','note',u.note,true,500)}</div><div class="note">Передайте ссылку кабинета. Менеджеру назначьте компании, с которыми он будет работать.</div>`);
+  openModal(record?'Изменить доступ':'Добавить сотрудника','access',record,`<div class="form-grid">${inputField('Email для входа','email',u.email,'email',true,'maxlength="254"'+(record?' readonly':''),true)}${inputField('Имя','name',u.name,'text',false,'maxlength="254"',true)}${selectField('Роль','role',roles,u.role,true,true)}${selectField('Доступ','active',[['true','Включён'],['false','Отключён']],String(u.active),true,true)}${textField('Примечание','note',u.note,true,500)}</div><div class="note">Передайте ссылку кабинета. Клиентов представителя выберите в разделе «Передачи дилерам».</div>`);
 }
 async function submitAccess(event){
   if(session?.role!=='admin'||saving)return;
@@ -1077,6 +1214,12 @@ function applyWorkspace(workspace, initialReport) {
     ? leads.map(row=>Object.fromEntries(leadKeys.map((key,index)=>[key,row[index]])))
     : leads;
   db = {...sections, leads:records.map(normalizePilotLead)};
+  if (isDealerRepresentative()) {
+    const ids = new Set(db.leads.map(lead => lead.id));
+    if (current && !ids.has(current.id)) closeCard(true);
+    if (modal?.original?.leadId && (!ids.has(modal.original.leadId) ||
+        (modal.kind === 'transfer' && !db.transfers.some(transfer => transfer.id === modal.original.id)))) closeModal(true);
+  }
   if (initialReport) seedManagerReport(initialReport);
   notice();
   render();
@@ -1119,13 +1262,15 @@ async function loadWorkspace(force=false) {
   $('syncStatus').textContent = 'Синхронизация…';
   setSaving(saving);
   try {
-    if (force) {
+    if (force && !isDealerRepresentative()) {
       const result = await crmCall('crmWorkspaceFresh');
       const users = result.users ?? (session?.role==='admin' ? await crmCall('crmUsers') : []);
       if (view === viewId) applyWorkspace({...result, users});
     } else {
-      const {workspace} = await openWorkspace(session.token);
-      if (view === viewId) applyWorkspace(workspace);
+      const {session: identity, workspace} = await openWorkspace(session.token);
+      if (view !== viewId) return;
+      if (identity.role !== session.role) await openSession({...identity, token:session.token}, {workspace});
+      else applyWorkspace(workspace);
     }
   } catch (error) {
     if (error === abandoned || view !== viewId) return;
@@ -1143,6 +1288,10 @@ async function loadWorkspace(force=false) {
     }
   }
 }
+
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && isDealerRepresentative() && !isPublic(screen)) void loadWorkspace();
+});
 
 async function restoreSession() {
   if (restoringSession) return restoringSession;
@@ -1290,7 +1439,7 @@ const managerGuideBody = $('managerGuideBody');
 
 function openManagerGuide(kind = 'manager') {
   const coordinator = kind === 'coordinator';
-  if (managerGuide.open || !(coordinator ? canCoordinate() : isStaff())) return;
+  if (managerGuide.open || !(coordinator ? canCoordinate() : canReadManagerGuide())) return;
   $('managerGuideTitle').textContent = coordinator ? 'Инструкция координатора' : 'Инструкция менеджера';
   managerGuide.showModal();
   void loadManagerGuide(coordinator ? 'crmCoordinatorGuide' : 'crmManagerGuide');
@@ -1602,7 +1751,7 @@ function managerReportRequest(state) {
 }
 
 function seedManagerReport({area, result}) {
-  if (area !== geoScope || !result || session?.role !== 'editor') return;
+  if (area !== geoScope || !result || !['editor','dealer_rep'].includes(session?.role)) return;
   const state = managerReport();
   state.key = JSON.stringify(managerReportRequest(state));
   state.result = result;
@@ -1632,7 +1781,8 @@ function reportDateRange(range) {
 }
 
 function reportStaffOptions(state) {
-  return '<option value="">Вся команда</option>' + state.options.map(person =>
+  const label = session?.role === 'dealer_rep' ? 'Все по переданным клиентам' : 'Вся команда';
+  return `<option value="">${label}</option>` + state.options.map(person =>
     `<option value="${esc(person.email)}"${state.staff === person.email ? ' selected' : ''}>${esc(person.name)}</option>`).join('');
 }
 
@@ -1645,17 +1795,14 @@ function managerReportResults(state) {
   const {period, month, clients, totals, completeness, funnel, monthly, retention} = state.result;
   const totalFields = clients.length * completeness.fieldsPerClient;
   const {filled} = completeness;
-  const completion = reportShare(filled, totalFields);
   const chart = totalFields ? `
     <div class="report-completeness">
-      <div class="report-donut" role="img" aria-label="Заполнено ${esc(completion)}"
-           style="--report-filled:${100 * filled / totalFields}%"><strong aria-hidden="true">${esc(completion)}</strong></div>
       <div>
         <p><span class="report-dot filled"></span>Заполнено <strong>${count(filled)}</strong></p>
         <p><span class="report-dot"></span>Пусто <strong>${count(totalFields - filled)}</strong></p>
         <p class="report-detail">${count(completeness.fieldsPerClient)} полей на карточку. Учитываются поля, заполненные из базы.</p>
       </div>
-    </div>` : '<p class="report-detail">Диаграмма появится, когда за период будет хотя бы один отработанный клиент.</p>';
+    </div>` : '<p class="report-detail">За период нет отработанных клиентов с анкетами.</p>';
   const clientTable = table(['Клиент','Город','Последняя работа','Контакты','Визиты','Тесты','Поля анкеты','Продажи'],
     clients.map(client => [
       `<button type="button" class="company-button" data-action="open-card" data-id="${esc(client.id)}">${esc(client.name)}</button>`,
@@ -1664,12 +1811,18 @@ function managerReportResults(state) {
     ]));
   return `
     <p class="report-dates">${reportDateRange(period)} · время Москвы</p>
-    <div class="report-grid report-kpis" aria-label="Итоги за период">
-      ${stat('Отработанные клиенты', count(clients.length), 'Уникальные карточки')}
-      ${stat('Контакты и визиты', count(totals.contacts + totals.visits), `${countLabel(totals.contacts,'контакт','контакта','контактов')} · ${countLabel(totals.visits,'визит','визита','визитов')}`)}
-      ${stat('Завершённые тесты', count(totals.tests), 'С датой проведения')}
-      ${stat('Продажи', money(totals.revenue), `Подтверждённых записей · ${count(totals.sales)}`)}
-    </div>
+    <section class="instrument-cluster" aria-label="Итоги за период">
+      ${instrumentGauge('Полнота анкет', reportShare(filled, totalFields), filled, totalFields,
+        `${count(filled)} из ${count(totalFields)} полей`)}
+      <div class="cluster-display">
+        ${stat('Отработанные клиенты', count(clients.length), 'Уникальные карточки')}
+        ${stat('Контакты и визиты', count(totals.contacts + totals.visits), `${countLabel(totals.contacts,'контакт','контакта','контактов')} · ${countLabel(totals.visits,'визит','визита','визитов')}`)}
+        ${stat('Завершённые тесты', count(totals.tests), 'С датой проведения')}
+        ${stat('Продажи', money(totals.revenue), `Подтверждённых записей · ${count(totals.sales)}`)}
+      </div>
+      ${instrumentGauge('Контакт → продажа', reportShare(funnel.sold, funnel.contacted), funnel.sold, funnel.contacted,
+        `${count(funnel.sold)} из ${count(funnel.contacted)} клиентов`)}
+    </section>
     <div class="report-grid report-panels">
       <section class="box report-panel">
         <h2>Полнота анкет</h2>
@@ -1708,7 +1861,7 @@ function managerReportResults(state) {
         <p class="report-detail">LTV — средняя выручка до ${fullDay(state.result.today)} на клиента, впервые купившего за выбранный период. Клиентов в группе · ${count(retention.buyers)}.</p>
       </section>
     </div>
-    ${totals.undatedTests ? `<p class="report-detail">В базе есть завершённые тесты без даты проведения (${count(totals.undatedTests)}). Укажите дату во вкладке «Тесты плёнок», чтобы они попали в отчёты.</p>` : ''}
+    ${totals.undatedTests ? `<p class="report-detail">Завершённые тесты без даты проведения (${count(totals.undatedTests)}) исключены из расчёта за период.</p>` : ''}
     <section class="box report-panel">
       <h2>Отработанные клиенты</h2>
       <p class="report-detail">Клиент попадает в список после контакта, визита, завершённого теста, продажи или правки карточки, этапа либо анкеты.</p>
@@ -1756,7 +1909,7 @@ function renderManagerReport() {
     void loadManagerReport(state, request);
   }
   state.preloadedUntil = 0;
-  const staffControl = ['admin','coordinator','owner_viewer'].includes(session.role)
+  const staffControl = ['admin','coordinator','owner_viewer','dealer_rep'].includes(session.role)
     ? `<label class="report-label">Сотрудник <select id="reportStaff">${reportStaffOptions(state)}</select></label>` : '';
   const dates = state.period === 'custom' ? `
     <form id="managerReportDates" class="report-controls">
@@ -1765,7 +1918,8 @@ function renderManagerReport() {
       <button type="submit" class="btn primary">Показать</button>
     </form>` : '';
   return `<div class="manager-report">
-    ${heading('Отчёт менеджера', 'Клиенты, анкеты, тесты и продажи', btn('Обновить отчёт','report-refresh'))}
+    ${heading('Отчёт менеджера', session.role === 'dealer_rep' ? 'Работа менеджеров по переданным вам клиентам' :
+      'Клиенты, анкеты, тесты и продажи', btn('Обновить отчёт','report-refresh'))}
     <div class="report-filters">
       <div class="report-controls">
         <div class="report-controls" role="group" aria-label="Период отчёта">
@@ -1951,6 +2105,129 @@ async function enterEmailSession(args, attempt) {
 }
 
 emailVerify.addEventListener('submit', verifyEmailAndOpen);
+
+const isDealerRepresentative = () => session?.role === 'dealer_rep';
+const canReadManagerGuide = () => isStaff() || isDealerRepresentative();
+
+function dealerRepresentatives() {
+  if (session?.role === 'admin') return (db.users || []).filter(user => user.active && user.role === 'dealer_rep');
+  return db.dealerRepresentatives || [];
+}
+
+function renderTransfers() {
+  const latest = new Map();
+  for (const transfer of db.transfers) {
+    if (!transfer.assignedAt) continue;
+    const previous = latest.get(transfer.leadId);
+    if (!previous || transfer.assignedAt >= previous.assignedAt) latest.set(transfer.leadId, transfer);
+  }
+  const items = db.transfers.filter(matchItem).sort((a, b) =>
+    (b.assignedAt || b.createdAt || '').localeCompare(a.assignedAt || a.createdAt || ''));
+  const action = canCoordinate() ? btn('+ Передать клиента', 'new-transfer', 'data-write', 'primary') : '';
+  const description = isDealerRepresentative() ? 'Клиенты, переданные вам для просмотра и контроля'
+    : 'Передача открывает представителю кабинет по выбранному клиенту';
+  const people = new Map(dealerRepresentatives().map(user => [user.email, user]));
+  const rows = items.map(transfer => {
+    const superseded = transfer.assignedAt && latest.get(transfer.leadId)?.id !== transfer.id;
+    const representative = people.get(transfer.representative);
+    const active = ['transferred', 'accepted'].includes(transfer.status);
+    const access = !transfer.representative ? '' : superseded ? 'Заменена новой передачей'
+      : active && (representative || isDealerRepresentative()) ? 'Доступ открыт'
+      : active && canCoordinate() ? 'Представитель отключён'
+      : transfer.assignedAt && !active ? 'Доступ закрыт' : '';
+    const recipient = representative?.name ? representative.name + ' · ' + representative.email : transfer.representative;
+    return [
+      leadButton(transfer.leadId),
+      `${esc(transfer.dealer)}${recipient ? `<div class="sub">${esc(recipient)}</div>` : ''}`,
+      esc(transfer.manager || 'Не назначен'),
+      pill(statusLabels[transfer.status] || transfer.status, transfer.status === 'accepted' ? 'green' : transfer.status === 'declined' ? 'red' : 'blue') +
+        (access ? `<div class="sub">${esc(access)}</div>` : ''),
+      fullDay(transfer.date), duePill(transfer.nextContact, transfer.status === 'declined'),
+      btn('Открыть', 'edit-item', `data-kind="transfer" data-id="${esc(transfer.id)}"`, 'small'),
+    ];
+  });
+  return heading('Передачи дилерам', description, action) +
+    searchToolbar(itemFilter(['planned','transferred','accepted','declined']), items.length) +
+    `<section class="box table-box">${table(['Клиент','Дилер и представитель','Исполнитель','Статус','Дата передачи','Следующий контакт',''], rows) ||
+      empty('Передач пока нет', canCoordinate() ? 'Выберите клиента и представителя дилера.' : 'Здесь появятся передачи по доступным клиентам.', action)}</section>`;
+}
+
+function openTransfer(leadId = '', record = null) {
+  if (saving || (!record && !canCoordinate())) return;
+  const people = dealerRepresentatives();
+  if (!record && !people.length) {
+    const message = session.role === 'admin' ? 'Добавьте активного представителя дилера в разделе «Доступ».'
+      : 'Попросите администратора добавить представителя дилера и обновите данные.';
+    openModal('Передать клиента дилеру', 'transfer-info', null, `<p class="note">${esc(message)}</p>`);
+    if (modal?.kind === 'transfer-info') $('dialogSubmit').hidden = true;
+    return;
+  }
+  const transfer = record || {leadId, dealer:'', representative:'', manager:db.leads.find(lead => lead.id === leadId)?.manager || '',
+    status:'transferred', date:db.today, nextContact:'', note:''};
+  const representative = transfer.representative || '';
+  const choices = [['', record ? 'Без доступа к кабинету' : 'Выберите представителя'],
+    ...people.map(user => [user.email, user.name ? user.name + ' · ' + user.email : user.email])];
+  if (representative && !choices.some(([email]) => email === representative)) choices.push([representative, representative]);
+  const locked = Boolean(transfer.assignedAt);
+  const recipientFields = locked
+    ? `<dl class="transfer-recipient"><div><dt>Клиент</dt><dd>${esc(db.leads.find(lead => lead.id === transfer.leadId)?.name || transfer.leadId)}</dd></div>
+        <div><dt>Представитель дилера</dt><dd>${esc(choices.find(([email]) => email === representative)?.[1] || representative)}</dd></div></dl>
+        <input type="hidden" name="leadId" value="${esc(transfer.leadId)}"><input type="hidden" name="representative" value="${esc(representative)}">`
+    : leadSelect(transfer.leadId) + selectField('Представитель дилера', 'representative', choices, representative, !record, true);
+  const message = canCoordinate()
+    ? 'Статус «Передано» открывает доступ. Для передачи другому представителю создайте новую запись. Статус «Отклонено» закрывает доступ по текущей передаче.'
+    : 'Запись доступна для просмотра.';
+  openModal(record ? 'Передача клиента' : 'Передать клиента дилеру', 'transfer', record, `<div class="form-grid">
+    ${recipientFields}${inputField('Дилер / организация','dealer',transfer.dealer,'text',true,'maxlength="254"',true)}
+    ${inputField('Ответственный исполнитель','manager',transfer.manager,'text',false,'maxlength="254"')}
+    ${selectField('Статус передачи','status',['planned','transferred','accepted','declined'].map(status => [status,statusLabels[status]]),transfer.status,true)}
+    ${inputField('Дата передачи','date',transfer.date,'date')}
+    ${inputField('Следующий контакт','nextContact',transfer.nextContact,'date')}
+    ${textField('Следующий шаг / результат','note',transfer.note)}
+    </div><div class="note">${esc(message)}</div>`);
+}
+
+function instrumentGauge(label, value, part, total, note, tone = '') {
+  const fraction = total > 0 ? Math.min(1, Math.max(0, part / total)) : 0;
+  const degrees = Math.round(fraction * 2700) / 10;
+  return `<article class="instrument-gauge ${tone}">
+    <h2>${esc(label)}</h2>
+    <div class="gauge-face" style="--sweep:${degrees}deg;--needle:${degrees - 135}deg">
+      <div class="gauge-arc" aria-hidden="true"></div><div class="gauge-ticks" aria-hidden="true"></div>
+      <span class="gauge-needle" aria-hidden="true"></span><span class="gauge-hub" aria-hidden="true"></span>
+      <strong>${esc(value)}</strong>
+    </div>
+    <small>${esc(note)}</small>
+  </article>`;
+}
+
+function leadInstruments() {
+  const {total, clients, active, overdueCards} = metrics(db);
+  const incoming = db.leads.filter(lead => lead.stage === 'Новый').length;
+  const assigned = db.leads.filter(lead => lead.manager.trim()).length;
+  const working = active - incoming;
+  return `<section class="instrument-grid" aria-label="Показатели заявок">
+    ${instrumentGauge('Всего карточек', count(total), total, total, `Новые ${count(incoming)} · назначено ${count(assigned)}`)}
+    ${instrumentGauge('В работе', count(working), working, total, `${count(working)} из ${count(total)} карточек`)}
+    ${instrumentGauge('Клиенты', count(clients), clients, total, `${count(clients)} из ${count(total)} карточек`)}
+    ${instrumentGauge('Просроченные контакты', count(overdueCards.length), overdueCards.length, active,
+      `${count(overdueCards.length)} из ${count(active)} открытых`, overdueCards.length ? 'instrument-alert' : '')}
+    </section>`;
+}
+
+function diagnosticReadings(metrics, late) {
+  const readings = [
+    ['Накопленная выручка', money(metrics.revenue), 'Подтверждённые продажи материалов и услуг'],
+    ['Повторные покупки · 60 дней', metrics.rr === null ? '—' : metrics.rr.toLocaleString('ru-RU') + ' %',
+      `${count(metrics.rrRepeats)} из ${count(metrics.rrBase)} завершённых окон`],
+    ['Покупающие точки', count(metrics.buyers), 'Есть подтверждённая покупка'],
+    ['Просроченные действия', count(late.length), 'Незавершённые действия со сроком в прошлом'],
+  ];
+  return `<section class="diagnostics" aria-label="Показания CRM"><header><span>Показания CRM</span><time datetime="${esc(db.today)}">${fullDay(db.today)}</time></header>
+    <dl>${readings.map(([label, value, note], index) =>
+      `<div class="${index === 3 && late.length ? 'diagnostic-alert' : ''}"><dt>${esc(label)}<small>${esc(note)}</small></dt><dd>${esc(value)}</dd></div>`).join('')}</dl>
+    </section>`;
+}
 
 initializePointerKanban();
 initialize();
